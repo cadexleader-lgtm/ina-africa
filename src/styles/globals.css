@@ -249,6 +249,23 @@
   }
 }
 
+/*
+ * Texte posé sur une photo : contour bleu-nuit tout autour des lettres
+ * (8 directions) + halo doux. Lisible sur une photo claire comme sombre.
+ */
+.text-outline {
+  text-shadow:
+    -1.5px -1.5px 0 rgb(7 30 41 / 0.95),
+    0 -1.5px 0 rgb(7 30 41 / 0.95),
+    1.5px -1.5px 0 rgb(7 30 41 / 0.95),
+    1.5px 0 0 rgb(7 30 41 / 0.95),
+    1.5px 1.5px 0 rgb(7 30 41 / 0.95),
+    0 1.5px 0 rgb(7 30 41 / 0.95),
+    -1.5px 1.5px 0 rgb(7 30 41 / 0.95),
+    -1.5px 0 0 rgb(7 30 41 / 0.95),
+    0 3px 18px rgb(0 0 0 / 0.75);
+}
+
 /* Grand fond de l'accueil : zoom et déplacement lents (deux sens). */
 @keyframes kenburns-a {
   from {

@@ -227,7 +227,7 @@ export function HeroSlideshow({
                       key={`legende-${photo.path}-${i}`}
                       aria-hidden={i !== shownPhoto}
                       className={cn(
-                        "[grid-area:1/1] max-w-[30rem] font-heading text-h3 leading-tight font-semibold text-white [text-shadow:0_2px_18px_rgb(0_0_0/0.65)] sm:text-h2",
+                        "[grid-area:1/1] max-w-[30rem] font-heading text-h3 leading-tight font-semibold text-white text-outline sm:text-h2",
                         "transition-[opacity,translate] duration-1000 ease-out motion-reduce:transition-none",
                         i === shownPhoto ? "translate-y-0 opacity-100 delay-500" : "translate-y-4 opacity-0",
                       )}
@@ -246,7 +246,7 @@ export function HeroSlideshow({
                     <Heart aria-hidden="true" className="size-5 fill-brand" />
                     {galleryAction.label}
                   </a>
-                  <span className="text-small font-medium text-white/90">{galleryAction.note}</span>
+                  <span className="text-outline text-small font-semibold text-white">{galleryAction.note}</span>
                 </div>
               )}
             </div>
@@ -254,7 +254,7 @@ export function HeroSlideshow({
           {ownPhotos && photos.length > 1 && (
             <div
               aria-hidden="true"
-              className="absolute bottom-4 left-6 z-20 flex items-center gap-3 font-heading text-small font-semibold text-white lg:left-10"
+              className="text-outline absolute bottom-4 left-6 z-20 flex items-center gap-3 font-heading text-small font-semibold text-white lg:left-10"
             >
               <span className="tabular-nums">
                 {String(shownPhoto + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
