@@ -9,6 +9,7 @@ import { LineField, TextAreaField } from "@/components/forms/fields";
 import { FORM_IDS } from "@/components/forms/ids";
 import { ConsentField, PublicForm, type FieldHelpers, type FormAction } from "@/components/forms/PublicForm";
 import { KkiapayCheckout } from "@/components/donate/KkiapayCheckout";
+import { PaymentMethods } from "@/components/donate/PaymentMethods";
 import { Alert } from "@/components/ui/Alert";
 import { DONATE_TEXT } from "@/content/fr/forms";
 import { formatFcfa, parseAmount } from "@/lib/money";
@@ -212,12 +213,13 @@ export function DonationForm({
             <TextAreaField field={field} name="donorMessage" label={O.message} maxLength={LIMITS.donorMessage} rows={3} />
           </fieldset>
           <ConsentField field={field} />
+          <PaymentMethods />
           <div className="flex gap-3 rounded-card border border-success/30 bg-success-50 p-4">
             <ShieldCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-success" />
             <div className="flex flex-col gap-1 text-small text-ink">
               <p className="font-semibold text-brand">{O.providerNote(providerLabel)}</p>
               <ul className="flex flex-col gap-0.5">
-                {O.trust.slice(1).map((line) => (
+                {O.trust.slice(2).map((line) => (
                   <li key={line}>{line}</li>
                 ))}
               </ul>
