@@ -1,4 +1,5 @@
-import { ACHIEVEMENTS, AUDIENCES, EXPERIENCE, HERO, HERO_SLIDES, MISSION_TITLES, OBJECTIVE_THEMES, ORGANISATION_INTRO, ORGANISATION_LEAD, VISION_EXPLAINED, VISION_LEAD, WOMEN_PROGRAM } from "@/content/fr/ina-africa";
+import { REAL_PHOTOS } from "@/content/action-photos";
+import { ACHIEVEMENTS, AUDIENCES, EXPERIENCE, HERO, HERO_SLIDES, MISSION_TITLES, OBJECTIVE_THEMES, ORGANISATION_INTRO, ORGANISATION_LEAD, SLOGAN, VISION_EXPLAINED, VISION_LEAD, WOMEN_PROGRAM } from "@/content/fr/ina-africa";
 import { T } from "@/content/fr/site";
 import { HOME_PHOTOS } from "@/content/provisional-images";
 import type { PageDef } from "@/lib/page-content/types";
@@ -184,6 +185,19 @@ export const HOME_PAGE: PageDef = {
         text("womenNote", "Programme pour les femmes : note", EXPERIENCE.impact, 600, 2),
         line("trainingsTitle", "Titre des formations", "Les formations proposées", 120),
         list("trainings", "Formations proposées", "Formation", WOMEN_PROGRAM.trainings, 120, 12),
+      ],
+    },
+    {
+      key: "slogan",
+      title: "Bandeau du slogan",
+      description: "Grande photo avec le slogan de l'ONG écrit en gros dessus, après les actions.",
+      anchor: "accueil-slogan",
+      fields: [
+        line("slogan", "Slogan", SLOGAN, 120),
+        line("kicker", "Petit texte au-dessus", "INA-AFRICA", 60),
+        text("text", "Phrase sous le slogan (facultative)", "", 400, 2),
+        line("action", "Texte du bouton (vers Faire un don)", "Faire un don", 40),
+        image("image", "Photo de fond", REAL_PHOTOS.kitsGroup, "Une vraie photo de l'ONG, au format paysage large."),
       ],
     },
     {

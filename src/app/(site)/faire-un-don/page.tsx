@@ -10,6 +10,7 @@ import { OfflineInstructions, SuggestedAmounts } from "@/components/donate/Donat
 import { NeedCard } from "@/components/donate/NeedCard";
 import { OnlineDonation } from "@/components/donate/OnlineDonation";
 import { formatAchievementDate } from "@/components/site/AchievementCard";
+import { SloganBanner } from "@/components/site/SloganBanner";
 import { AsideCard, contactsFrom, PageIntro } from "@/components/forms/PageParts";
 import { DONATE_TEXT } from "@/content/fr/forms";
 import { getPageContent } from "@/server/data/page-sections";
@@ -60,8 +61,20 @@ export default async function DonatePage() {
     featured.map((campaign) => (campaign.showProgress ? getCampaignProgress(campaign.id) : Promise.resolve(null))),
   );
 
+  const slogan = content.section("slogan");
+
   return (
     <>
+      <SloganBanner
+        id="slogan-don"
+        headingAs="p"
+        priority
+        slogan={slogan.line("slogan")}
+        kicker={slogan.line("kicker")}
+        text={slogan.text("text")}
+        image={slogan.image("image")}
+        action={slogan.line("action") ? { label: slogan.line("action"), href: "#votre-don" } : null}
+      />
       <PageIntro
         backdrop={backdrop}
         eyebrow={D.eyebrow}

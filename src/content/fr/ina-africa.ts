@@ -492,6 +492,9 @@ export const JOIN_REASONS = [
 // ---------------------------------------------------------------------------
 
 /** Présentation de l'organisation (accueil, section 2 ; page À propos). Texte transmis par l'ONG le 19/11/2026. */
+/** Slogan de l'ONG (transmis le 29/11/2026). */
+export const SLOGAN = "Ensemble, écrivons une nouvelle page";
+
 export const ORGANISATION_LEAD = "Bâtir ensemble un nouvel avenir, juste, digne et inclusif.";
 
 export const ORGANISATION_INTRO = [

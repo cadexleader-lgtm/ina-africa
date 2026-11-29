@@ -1,4 +1,6 @@
 import { DONATE_TEXT, FORM_TEXT } from "@/content/fr/forms";
+import { REAL_PHOTOS } from "@/content/action-photos";
+import { SLOGAN } from "@/content/fr/ina-africa";
 import { PAGE_BACKDROPS } from "@/content/provisional-images";
 import type { PageDef } from "@/lib/page-content/types";
 
@@ -14,8 +16,21 @@ export const DONATE_PAGE: PageDef = {
   key: "faire-un-don",
   label: "Faire un don",
   path: "/faire-un-don",
-  description: "Page de don : haut de page, formulaire, actions, autres façons d'agir.",
+  description: "Page de don : bandeau du slogan, haut de page, formulaire, actions, autres façons d'agir.",
   sections: [
+    {
+      key: "slogan",
+      title: "Bandeau du slogan (tout en haut)",
+      description: "Grande photo avec le slogan de l'ONG écrit en gros dessus.",
+      anchor: "slogan-don",
+      fields: [
+        line("slogan", "Slogan", SLOGAN, 120),
+        line("kicker", "Petit texte au-dessus", "INA-AFRICA", 60),
+        text("text", "Phrase sous le slogan (facultative)", "", 400, 2),
+        line("action", "Texte du bouton", "Je fais un don", 40),
+        image("image", "Photo de fond", REAL_PHOTOS.kitsGroup, "Une vraie photo de l'ONG, au format paysage large."),
+      ],
+    },
     {
       key: "en-tete",
       title: "Haut de la page",

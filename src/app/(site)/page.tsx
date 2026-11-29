@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { HomeAbout } from "@/components/home/HomeAbout";
 import { HomeAchievements } from "@/components/home/HomeAchievements";
+import { HomeSlogan } from "@/components/home/HomeSlogan";
 import { HomeAreas } from "@/components/home/HomeAreas";
 import { HomeCallToAction } from "@/components/home/HomeCallToAction";
 import { HomeHero } from "@/components/home/HomeHero";
@@ -67,6 +68,7 @@ export default async function HomePage() {
       <HomeAreas s={home.section("piliers")} areas={areas} />
       <HomeObjectives s={home.section("objectifs")} />
       <HomeAchievements s={home.section("actions")} limit={6} />
+      <HomeSlogan s={home.section("slogan")} />
       {projects.length > 0 && <HomeProjects s={home.section("projets")} projects={projects} />}
       <HomeTeam s={home.section("equipe")} members={team} />
       <HomeJoin s={about.section("rejoindre")} />
