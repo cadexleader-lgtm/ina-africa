@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { DEFAULT_MIN_DONATION, MAX_DONATION_AMOUNT, parseAmount } from "@/lib/money";
-import type { KkiapayCheckout } from "@/lib/payments/checkout";
+import type { PaymentCheckout } from "@/lib/payments/checkout";
 
 // Ces schémas tournent aussi dans le navigateur : sans ce réglage, Zod teste
 // `new Function()` au démarrage, ce que la Content-Security-Policy (sans
@@ -39,7 +39,7 @@ export type FormState = {
   /** Horodatage de la réponse (réinitialise l'anti-robot, déplace le focus). */
   respondedAt?: number;
   /** Paiement à ouvrir (status « checkout » seulement). */
-  checkout?: KkiapayCheckout;
+  checkout?: PaymentCheckout;
 };
 
 export const INITIAL_FORM_STATE: FormState = { status: "idle" };

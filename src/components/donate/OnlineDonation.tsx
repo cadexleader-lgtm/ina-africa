@@ -47,6 +47,7 @@ export function OnlineDonation({
       minAmount={settings.donationMinAmount ?? DEFAULT_MIN_DONATION}
       providerLabel={provider.label}
       testMode={provider.mode === "sandbox"}
+      providerId={provider.id}
       campaign={campaign}
     />
   );

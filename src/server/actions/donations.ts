@@ -4,7 +4,15 @@ import { randomUUID } from "node:crypto";
 
 import { FORM_KEYS } from "@/components/forms/ids";
 import { DONATE_TEXT, FORM_TEXT } from "@/content/fr/forms";
-import { TEST_REFERENCE_PREFIX, widgetPhone, type KkiapayCheckout, type PaymentCheckResult } from "@/lib/payments/checkout";
+import {
+  TEST_REFERENCE_PREFIX,
+  widgetPhone,
+  type FedapayCheckout,
+  type KkiapayCheckout,
+  type PaymentCheckout,
+  type PaymentCheckResult,
+} from "@/lib/payments/checkout";
+import { absoluteUrl } from "@/lib/site-url";
 import {
   cleanLine,
   MERCHANT_REFERENCE,
@@ -26,7 +34,9 @@ import {
 } from "@/server/actions/public-form";
 import { getSiteSettings } from "@/server/data/site";
 import { AppError, fromDatabaseError, runAction } from "@/server/errors";
+import { createFedapayPayment, fedapayReturnPath, getFedapayConfig, splitName, type FedapayConfig } from "@/server/payments/fedapay";
 import { getKkiapayConfig, KKIAPAY_TRANSACTION_ID, verifyKkiapayTransaction, type KkiapayConfig } from "@/server/payments/kkiapay";
+import { getActiveProvider } from "@/server/payments/provider";
 import { reconcileKkiapayPayment } from "@/server/payments/reconcile";
 import { issueFormToken } from "@/server/security/form-token";
 import { getFormSecret, getFormsBackend } from "@/server/security/forms-backend";
@@ -35,8 +45,12 @@ import { enforceRateLimit, RATE_LIMITS } from "@/server/security/rate-limit";
 import { generateMerchantReference } from "@/server/security/tokens";
 
 /*
- * Don EN LIGNE (KKiaPay). Inactif tant que la clé KKiaPay n'est pas
- * configurée (getActiveProvider() renvoie null).
+ * Don EN LIGNE (FedaPay si configuré, sinon KKiaPay). Inactif tant qu'aucune
+ * clé n'est configurée (getActiveProvider() renvoie null).
+ *
+ * FedaPay : le paiement est créé ici, côté serveur, puis le donateur est
+ * envoyé sur la page de paiement FedaPay ; au retour, la page
+ * /faire-un-don/retour/<référence> relit le paiement auprès de FedaPay.
  *
  * startOnlineDonation PRÉPARE seulement le paiement et renvoie au navigateur
  * de quoi ouvrir la fenêtre KKiaPay :
@@ -80,15 +94,68 @@ function checkoutFor(
   campaignTitle: string | null,
 ): KkiapayCheckout {
   return {
+    provider: "kkiapay",
     reference,
     amount,
     publicKey: config.publicKey,
     sandbox: config.mode === "sandbox",
-    reason: campaignTitle ? `Don à INA-AFRICA : ${campaignTitle}`.slice(0, 120) : "Don à INA-AFRICA",
+    reason: reasonFor(campaignTitle),
     name: donation.donorName || undefined,
     email: donation.email || undefined,
     phone: widgetPhone(donation.phone),
   };
+}
+
+/**
+ * Crée le paiement chez FedaPay (adresse de retour propre à la référence) et
+ * renvoie la page de paiement à ouvrir. Échec = aucun montant débité.
+ */
+async function fedapayCheckout(
+  config: FedapayConfig,
+  reference: string,
+  amount: number,
+  donation: { donorName?: string; email?: string },
+  description: string,
+): Promise<FedapayCheckout & { transactionId: string }> {
+  const payment = await createFedapayPayment(config, {
+    amount,
+    description,
+    callbackUrl: absoluteUrl(fedapayReturnPath(reference)),
+    customer: { ...splitName(donation.donorName), email: donation.email || undefined },
+  });
+  if (payment.kind !== "created") throw new AppError("PAYMENT_PROVIDER", DONATE_TEXT.online.providerFailed);
+  return { provider: "fedapay", url: payment.url, amount, sandbox: config.mode === "sandbox", transactionId: payment.transactionId };
+}
+
+/**
+ * MODE RÉEL : crée le paiement FedaPay et garde son identifiant et sa page
+ * sur NOTRE transaction (la vérification au retour part de là, jamais de
+ * l'adresse de retour).
+ */
+async function attachFedapayPayment(
+  db: NonNullable<ReturnType<typeof getFormsBackend>>["db"],
+  config: FedapayConfig,
+  transactionRowId: string,
+  reference: string,
+  amount: number,
+  donation: { donorName?: string; email?: string },
+  description: string,
+): Promise<FedapayCheckout> {
+  const { transactionId, ...checkout } = await fedapayCheckout(config, reference, amount, donation, description);
+  const { error } = await db
+    .from("payment_transactions")
+    .update({ provider_transaction_id: transactionId, payment_url: checkout.url })
+    .eq("id", transactionRowId)
+    .eq("status", "pending");
+  if (error) {
+    console.error("[ina-africa] enregistrement du paiement FedaPay impossible", error.code ?? "");
+    throw new AppError("INTERNAL", FORM_TEXT.errors.generic);
+  }
+  return checkout;
+}
+
+function reasonFor(campaignTitle: string | null): string {
+  return campaignTitle ? `Don à INA-AFRICA : ${campaignTitle}`.slice(0, 120) : "Don à INA-AFRICA";
 }
 
 /**
@@ -98,15 +165,17 @@ function checkoutFor(
  */
 export async function requestDonationToken(): Promise<string | null> {
   const secret = getFormSecret();
-  return secret && getKkiapayConfig() ? issueFormToken(FORM_KEYS.donation, secret) : null;
+  return secret && getActiveProvider() ? issueFormToken(FORM_KEYS.donation, secret) : null;
 }
 
 export async function startOnlineDonation(_previous: FormState, formData: FormData): Promise<FormState> {
   const T = DONATE_TEXT.online;
 
   // 1. Aucun prestataire configuré : refus immédiat, rien n'est écrit.
-  const config = getKkiapayConfig();
-  if (!config) return { status: "unavailable", message: T.unavailable, respondedAt: Date.now() };
+  const fedapay = getFedapayConfig();
+  const config = fedapay ? null : getKkiapayConfig();
+  const mode = fedapay?.mode ?? config?.mode;
+  if (!mode) return { status: "unavailable", message: T.unavailable, respondedAt: Date.now() };
 
   const raw = readFields(formData, FIELDS);
   // Clé anti double-soumission absente (navigateur ancien, page restée ouverte…) :
@@ -132,7 +201,7 @@ export async function startOnlineDonation(_previous: FormState, formData: FormDa
 
   const donation = parsed.data;
 
-  const result = await runAction(async (): Promise<KkiapayCheckout> => {
+  const result = await runAction(async (): Promise<PaymentCheckout> => {
     assertFormToken(formData, FORM_KEYS.donation, backend);
     const ip = await readClientIp();
     const ipHash = hashIp(ip, backend.env.IP_HASH_SECRET);
@@ -155,25 +224,42 @@ export async function startOnlineDonation(_previous: FormState, formData: FormDa
     }
 
     // 2a. MODE TEST : aucune écriture, aucun faux don dans la base.
-    if (config.mode === "sandbox") {
-      return checkoutFor(config, `${TEST_REFERENCE_PREFIX}${generateMerchantReference()}`, donation.amount, donation, campaignTitle);
+    if (mode === "sandbox") {
+      const reference = `${TEST_REFERENCE_PREFIX}${generateMerchantReference()}`;
+      if (fedapay) {
+        const { provider, url, amount, sandbox } = await fedapayCheckout(fedapay, reference, donation.amount, donation, reasonFor(campaignTitle));
+        return { provider, url, amount, sandbox };
+      }
+      return checkoutFor(config!, reference, donation.amount, donation, campaignTitle);
     }
 
     // 2b. MODE RÉEL. Double clic : la même clé renvoie vers le même paiement en attente.
     const { data: previous } = await backend.db
       .from("donations")
-      .select("id, amount, payment_transactions(merchant_reference, status, created_at)")
+      .select("id, amount, payment_transactions(id, provider, merchant_reference, status, payment_url, created_at)")
       .eq("idempotency_key", donation.idempotencyKey)
       .maybeSingle<{
         id: string;
         amount: number | string;
-        payment_transactions: { merchant_reference: string; status: string; created_at: string }[];
+        payment_transactions: {
+          id: string;
+          provider: string;
+          merchant_reference: string;
+          status: string;
+          payment_url: string | null;
+          created_at: string;
+        }[];
       }>();
     if (previous) {
       const pending = previous.payment_transactions
-        .filter((tx) => tx.status === "pending")
+        .filter((tx) => tx.status === "pending" && tx.provider === (fedapay ? "fedapay" : "kkiapay"))
         .sort((a, b) => b.created_at.localeCompare(a.created_at))[0];
-      if (pending) return checkoutFor(config, pending.merchant_reference, Number(previous.amount), donation, campaignTitle);
+      if (pending && fedapay) {
+        const amount = Number(previous.amount);
+        if (pending.payment_url) return { provider: "fedapay", url: pending.payment_url, amount, sandbox: false };
+        return attachFedapayPayment(backend.db, fedapay, pending.id, pending.merchant_reference, amount, donation, reasonFor(campaignTitle));
+      }
+      if (pending && config) return checkoutFor(config, pending.merchant_reference, Number(previous.amount), donation, campaignTitle);
       throw new AppError("CONFLICT", FORM_TEXT.errors.refreshed);
     }
 
@@ -205,19 +291,26 @@ export async function startOnlineDonation(_previous: FormState, formData: FormDa
     }
 
     const merchantReference = generateMerchantReference();
-    const { error: txError } = await backend.db.from("payment_transactions").insert({
-      donation_id: created.id,
-      provider: "kkiapay",
-      merchant_reference: merchantReference,
-      amount: donation.amount,
-      currency: "XOF",
-    });
-    if (txError) {
-      console.error("[ina-africa] création de la transaction impossible", txError.code ?? "");
+    const { data: tx, error: txError } = await backend.db
+      .from("payment_transactions")
+      .insert({
+        donation_id: created.id,
+        provider: fedapay ? "fedapay" : "kkiapay",
+        merchant_reference: merchantReference,
+        amount: donation.amount,
+        currency: "XOF",
+      })
+      .select("id")
+      .single<{ id: string }>();
+    if (txError || !tx) {
+      console.error("[ina-africa] création de la transaction impossible", txError?.code ?? "");
       throw new AppError("INTERNAL", FORM_TEXT.errors.generic);
     }
 
-    return checkoutFor(config, merchantReference, donation.amount, donation, campaignTitle);
+    if (fedapay) {
+      return attachFedapayPayment(backend.db, fedapay, tx.id, merchantReference, donation.amount, donation, reasonFor(campaignTitle));
+    }
+    return checkoutFor(config!, merchantReference, donation.amount, donation, campaignTitle);
   });
 
   if (!result.ok) return failureState(result.error, values);

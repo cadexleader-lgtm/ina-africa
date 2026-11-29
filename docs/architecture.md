@@ -118,7 +118,38 @@ Formulaires (contact, bénévole, adhésion, sponsor, newsletter) et dons en lig
 Turnstile) et limite d'envois par empreinte d'IP. Les visiteurs n'ont aucun
 droit d'écriture sur ces tables.
 
-## Paiement en ligne (KKiaPay)
+## Paiement en ligne (FedaPay, sinon KKiaPay)
+
+`src/server/payments/provider.ts` choisit le prestataire : **FedaPay** dès que
+`FEDAPAY_SECRET_KEY` est configurée, sinon KKiaPay (ci-dessous), sinon aucun
+paiement en ligne.
+
+### FedaPay
+
+- `src/server/payments/fedapay.ts` : seule la clé SECRÈTE sert (serveur). Son
+  préfixe choisit le mode (`sk_sandbox_` = test, `sk_live_` = réel ; sinon
+  `FEDAPAY_MODE=live`). Adresses et formats repris du SDK officiel
+  `fedapay-node` (`POST /v1/transactions`, `POST /v1/transactions/{id}/token`,
+  `GET /v1/transactions/{id}`, réponse sous la clé `v1/transaction`).
+- Formulaire → `startOnlineDonation` crée le paiement chez FedaPay avec
+  l'adresse de retour `/faire-un-don/retour/<notre référence>` (propre à chaque
+  don) ; le navigateur est redirigé vers la page FedaPay
+  (`src/components/donate/FedapayRedirect.tsx`). Mode réel : don + transaction
+  `pending`, l'identifiant FedaPay et la page de paiement sont gardés sur notre
+  transaction. Mode test : rien n'est écrit.
+- Retour (`src/app/(site)/faire-un-don/retour/[ref]/page.tsx`) : mode réel →
+  `reconcileFedapayPayment` relit le paiement **à partir de l'identifiant gardé
+  sur notre transaction** (jamais celui de l'adresse), vérifie l'adresse de
+  retour (= cette référence) et le montant, puis `confirm_payment_transaction()`
+  ou `fail_payment_transaction()` (refusé/annulé) ; puis page de suivi. Mode
+  test → relu chez FedaPay, remerciement « test ».
+- Notification `POST /api/paiements/fedapay` : signature `x-fedapay-signature`
+  (`t=…,s=…`, HMAC-SHA256 de `t.contenu` avec `FEDAPAY_WEBHOOK_SECRET`, 5 min),
+  seul l'identifiant de transaction est lu, puis même rapprochement.
+- Mode réel : nécessite la valeur `fedapay` du type `payment_provider`
+  (migration `20261129100000_fedapay_provider`).
+
+### KKiaPay
 
 - `src/server/payments/kkiapay.ts` : configuration (mode test `sandbox` avec la
   seule clé publique, mode réel `live` avec les trois clés) et vérification d'un

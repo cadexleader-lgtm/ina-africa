@@ -1,13 +1,15 @@
 import "server-only";
 
-import { getKkiapayConfig, type KkiapayMode } from "@/server/payments/kkiapay";
+import { getFedapayConfig } from "@/server/payments/fedapay";
+import { getKkiapayConfig } from "@/server/payments/kkiapay";
 
 /**
  * Paiement en ligne : quel prestataire est RÉELLEMENT configuré ?
  *
- * Aujourd'hui seul KKiaPay est branché (src/server/payments/kkiapay.ts).
- * Sans ses clés, getActiveProvider() renvoie null : le site n'affiche AUCUN
- * paiement en ligne et l'action de don refuse avant toute écriture.
+ * FedaPay (src/server/payments/fedapay.ts) est utilisé s'il est configuré,
+ * sinon KKiaPay (src/server/payments/kkiapay.ts). Sans aucune clé,
+ * getActiveProvider() renvoie null : le site n'affiche AUCUN paiement en
+ * ligne et l'action de don refuse avant toute écriture.
  *
  * Règles :
  *  1. le formulaire ne fait que PRÉPARER un paiement (don et transaction
@@ -20,21 +22,23 @@ import { getKkiapayConfig, type KkiapayMode } from "@/server/payments/kkiapay";
  *  4. les clés privées ne sont lues que côté serveur.
  */
 
-export type PaymentProviderId = "kkiapay" | "cinetpay";
+export type PaymentProviderId = "kkiapay" | "fedapay" | "cinetpay";
 
 /** Statuts d'une transaction (mêmes valeurs que le type SQL transaction_status). */
 export type TransactionStatus = "pending" | "succeeded" | "failed" | "cancelled" | "refunded";
 
 export type ActivePaymentProvider = {
-  id: "kkiapay";
+  id: "kkiapay" | "fedapay";
   /** Nom affiché au visiteur. */
   label: string;
   /** sandbox = paiements de test, rien n'est enregistré ; live = vrais dons. */
-  mode: KkiapayMode;
+  mode: "sandbox" | "live";
 };
 
 /** Prestataire réellement configuré, ou null. */
 export function getActiveProvider(): ActivePaymentProvider | null {
+  const fedapay = getFedapayConfig();
+  if (fedapay) return { id: "fedapay", label: "FedaPay", mode: fedapay.mode };
   const kkiapay = getKkiapayConfig();
   if (kkiapay) return { id: "kkiapay", label: "KKiaPay", mode: kkiapay.mode };
   return null;

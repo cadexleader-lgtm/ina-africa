@@ -8,6 +8,7 @@ import type { OrgContacts } from "@/components/forms/ContactAlternatives";
 import { LineField, TextAreaField } from "@/components/forms/fields";
 import { FORM_IDS } from "@/components/forms/ids";
 import { ConsentField, PublicForm, type FieldHelpers, type FormAction } from "@/components/forms/PublicForm";
+import { FedapayRedirect } from "@/components/donate/FedapayRedirect";
 import { KkiapayCheckout } from "@/components/donate/KkiapayCheckout";
 import { PaymentMethods } from "@/components/donate/PaymentMethods";
 import { Alert } from "@/components/ui/Alert";
@@ -27,8 +28,10 @@ type DonationFormProps = {
   suggestedAmounts: number[];
   minAmount: number;
   providerLabel: string;
-  /** Paiements de TEST (sandbox KKiaPay) : bandeau explicite, rien n'est enregistré. */
+  /** Paiements de TEST (sandbox) : bandeau explicite, rien n'est enregistré. */
   testMode?: boolean;
+  /** Prestataire actif (texte du bandeau de test). */
+  providerId?: "kkiapay" | "fedapay";
   campaign?: { slug: string; title: string };
 };
 
@@ -139,6 +142,7 @@ export function DonationForm({
   minAmount,
   providerLabel,
   testMode = false,
+  providerId = "kkiapay",
   campaign,
 }: DonationFormProps) {
   const O = DONATE_TEXT.online;
@@ -172,15 +176,14 @@ export function DonationForm({
       submitLabel={validAmount ? O.submitWithAmount(formatFcfa(validAmount)) : O.submit}
       submittingLabel={O.submitting}
       submitIcon={<Heart aria-hidden="true" />}
-      renderCheckout={(state) =>
-        state.checkout ? (
-          <KkiapayCheckout
-            checkout={state.checkout}
-            editHref={campaign ? `/faire-un-don/${encodeURIComponent(campaign.slug)}` : "/faire-un-don"}
-            cause={campaign?.title ?? null}
-          />
-        ) : null
-      }
+      renderCheckout={(state) => {
+        const editHref = campaign ? `/faire-un-don/${encodeURIComponent(campaign.slug)}` : "/faire-un-don";
+        if (state.checkout?.provider === "fedapay") return <FedapayRedirect checkout={state.checkout} editHref={editHref} />;
+        if (state.checkout?.provider === "kkiapay") {
+          return <KkiapayCheckout checkout={state.checkout} editHref={editHref} cause={campaign?.title ?? null} />;
+        }
+        return null;
+      }}
       security={
         <>
           {security}
@@ -194,7 +197,7 @@ export function DonationForm({
         <>
           {testMode && (
             <Alert tone="warning" title={O.testTitle} role="none">
-              <p>{O.testText}</p>
+              <p>{providerId === "fedapay" ? O.testTextFedapay : O.testText}</p>
             </Alert>
           )}
           {campaign && <p className="rounded-field bg-brand-50 px-4 py-3 text-brand">{O.campaignNote(campaign.title)}</p>}

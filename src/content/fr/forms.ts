@@ -272,6 +272,8 @@ export const DONATE_TEXT = {
     testTitle: "Paiement en ligne en phase de test",
     testText:
       "Le paiement en ligne est en cours d'essai : aucun argent n'est prélevé et aucun don n'est enregistré. Pour faire un vrai don aujourd'hui, utilisez Mobile Money avec les numéros indiqués sur cette page. Pour essayer la fenêtre de paiement, seuls les numéros de test de KKiaPay fonctionnent (MTN 97000000, Moov 95000000) : un vrai numéro est refusé.",
+    testTextFedapay:
+      "Le paiement en ligne est en cours d'essai : aucun argent n'est prélevé et aucun don n'est enregistré. Pour faire un vrai don aujourd'hui, utilisez Mobile Money avec les numéros indiqués sur cette page. Sur la page de paiement d'essai, seuls les numéros et cartes de test de FedaPay fonctionnent.",
     unavailable: "Le paiement en ligne n'est pas disponible pour le moment : aucun don n'a été créé.",
     providerFailed: "Le prestataire de paiement n'a pas répondu : aucun montant n'a été débité. Réessayez dans un instant.",
     rateLimited: "Plusieurs tentatives de don ont déjà été faites depuis cette connexion. Réessayez dans une heure.",
@@ -300,6 +302,24 @@ export const DONATE_TEXT = {
       `KKiaPay a confirmé ce paiement de test de ${amount}, vérifié par le serveur du site. C'était un essai : aucun argent n'a été prélevé et aucun don n'a été enregistré.`,
     another: "Faire un autre essai",
     testBadge: "Mode test",
+  },
+
+  /** FedaPay : redirection vers sa page de paiement, puis retour sur le site. */
+  fedapay: {
+    title: "Plus qu'un geste",
+    intro: (amount: string) =>
+      `Votre don de ${amount} est prêt. Vous êtes redirigé vers la page de paiement sécurisée FedaPay, pour payer par Mobile Money ou par carte.`,
+    redirecting: "Ouverture de la page de paiement…",
+    continue: "Continuer vers le paiement",
+    edit: "Modifier mon don",
+    returnMetaTitle: "Retour de paiement",
+    testPendingTitle: "Paiement d'essai non confirmé",
+    testPendingText: "FedaPay n'a pas encore confirmé ce paiement d'essai. Actualisez cette page dans un instant.",
+    testFailedTitle: "Paiement d'essai non abouti",
+    testFailedText: "FedaPay n'a pas validé ce paiement d'essai (refusé ou annulé). Aucun argent n'a été prélevé.",
+    testNotFoundText: "Nous ne retrouvons pas ce paiement d'essai chez FedaPay.",
+    refresh: "Actualiser",
+    retry: "Faire un autre essai",
   },
 
   /** Écran de remerciement (après un don confirmé, et en mode test). */

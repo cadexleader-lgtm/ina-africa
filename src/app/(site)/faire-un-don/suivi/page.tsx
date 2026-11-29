@@ -9,8 +9,9 @@ import { DonationThanks } from "@/components/donate/DonationThanks";
 import { DONATE_TEXT } from "@/content/fr/forms";
 import { formatFcfa } from "@/lib/money";
 import { absoluteUrl } from "@/lib/site-url";
+import { getFedapayConfig } from "@/server/payments/fedapay";
 import { getKkiapayConfig } from "@/server/payments/kkiapay";
-import { reconcileKkiapayPayment } from "@/server/payments/reconcile";
+import { reconcileFedapayPayment, reconcileKkiapayPayment } from "@/server/payments/reconcile";
 import { readPaymentTracking, type PaymentTracking } from "@/server/payments/tracking";
 import { getFormsBackend } from "@/server/security/forms-backend";
 
@@ -64,6 +65,11 @@ export default async function TrackingPage({ searchParams }: PageProps<"/faire-u
   const backend = getFormsBackend();
   if (reference && typeof kkiapayId === "string" && config?.mode === "live" && backend) {
     await reconcileKkiapayPayment(backend, config, reference, kkiapayId.trim());
+  }
+  // FedaPay : l'identifiant est gardé sur notre transaction ; chaque visite revérifie (idempotent).
+  const fedapay = getFedapayConfig();
+  if (reference && fedapay?.mode === "live" && backend) {
+    await reconcileFedapayPayment(backend, fedapay, reference);
   }
 
   const tracking = await readPaymentTracking(reference);

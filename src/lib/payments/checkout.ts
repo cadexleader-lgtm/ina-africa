@@ -4,6 +4,7 @@
  * visible (documentation KKiaPay).
  */
 export type KkiapayCheckout = {
+  provider: "kkiapay";
   /** Notre référence (aléatoire), renvoyée par KKiaPay sous le nom partnerId. */
   reference: string;
   /** Montant en francs CFA entiers. */
@@ -17,6 +18,20 @@ export type KkiapayCheckout = {
   email?: string;
   phone?: string;
 };
+
+/**
+ * FedaPay : le serveur a déjà créé le paiement ; le navigateur n'a plus qu'à
+ * ouvrir la page de paiement FedaPay (adresse https renvoyée par l'API).
+ */
+export type FedapayCheckout = {
+  provider: "fedapay";
+  url: string;
+  amount: number;
+  /** Vrai = paiement de TEST (aucun argent réel, rien d'enregistré). */
+  sandbox: boolean;
+};
+
+export type PaymentCheckout = KkiapayCheckout | FedapayCheckout;
 
 /** Préfixe des références des paiements de test (jamais enregistrées). */
 export const TEST_REFERENCE_PREFIX = "TEST-";
