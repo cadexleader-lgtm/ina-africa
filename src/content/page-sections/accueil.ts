@@ -121,7 +121,7 @@ export const HOME_PAGE: PageDef = {
         text(
           "text",
           "Texte",
-          "Chaque projet mené sur le terrain par INA-AFRICA s'inscrit dans l'un de ses sept domaines d'intervention. Cette approche intégrée nous permet d'apporter des réponses concrètes, inclusives et pérennes aux besoins des communautés les plus vulnérables.",
+          "Chaque projet mené sur le terrain par INA-AFRICA s'inscrit dans l'un de ses huit domaines d'intervention. Cette approche intégrée nous permet d'apporter des réponses concrètes, inclusives et pérennes aux besoins des communautés les plus vulnérables.",
         ),
         line("all", "Texte de la carte « tous les domaines »", T.home.areas.all, 80),
         line("allIntro", "Carte « tous les domaines » : phrase", "Pour chaque domaine, découvrez :", 120),

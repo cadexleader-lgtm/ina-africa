@@ -40,7 +40,7 @@ export const PROJECTS_PAGE: PageDef = {
         text(
           "text",
           "Texte",
-          "Chaque projet mené sur le terrain par INA-AFRICA s'inscrit dans l'un de ses sept domaines d'intervention. Cette approche intégrée nous permet d'apporter des réponses concrètes, inclusives et pérennes aux besoins des communautés les plus vulnérables.",
+          "Chaque projet mené sur le terrain par INA-AFRICA s'inscrit dans l'un de ses huit domaines d'intervention. Cette approche intégrée nous permet d'apporter des réponses concrètes, inclusives et pérennes aux besoins des communautés les plus vulnérables.",
         ),
       ],
       records: "areas",

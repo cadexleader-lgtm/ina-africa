@@ -230,7 +230,7 @@ export type OfficialArea = {
 };
 
 export const AREAS: OfficialArea[] = [
-  // Les 7 domaines d'intervention transmis par l'ONG (27/11/2026).
+  // Les 8 domaines d'intervention transmis par l'ONG (intitulés officiels du 03/12/2026).
   // Textes rédigés à partir des documents de l'ONG : À FAIRE VALIDER par l'ONG.
   {
     slug: "formation",
@@ -338,13 +338,12 @@ export const AREAS: OfficialArea[] = [
       "INA-AFRICA contribue à la lutte contre le réchauffement climatique en sensibilisant les communautés à ses causes et à ses effets, et en encourageant des pratiques plus durables.\n\nL'ONG veut aider les communautés à mieux résister aux changements du climat et à devenir actrices de solutions pour leur avenir.",
     actions: ["Sensibilisation au changement climatique", "Pratiques durables", "Résilience des communautés"],
   },
-  // 8e domaine demandé par l'ONG le 01/12/2026. Textes tirés des objectifs
+  // 8e domaine demandé par l'ONG le 01/12/2026 (intitulé officiel du 03/12/2026). Textes tirés des objectifs
   // (art. 10) et des actions de l'ONG : À FAIRE VALIDER par l'ONG.
   {
     slug: "sante",
-    title: "Santé",
-    summary:
-      "Informer et sensibiliser les populations pour qu'elles prennent soin de leur santé, notamment la santé sexuelle et reproductive.",
+    title: "Promotion de la santé et accès à l'information sanitaire pour le bien-être des populations",
+    summary: "Promotion de la santé et sensibilisation des populations, en contribution aux Objectifs de développement durable (ODD).",
     problem:
       "Faute d'informations fiables, beaucoup de familles, de jeunes et de femmes connaissent mal leurs droits et les gestes qui protègent leur santé, en particulier en matière de santé sexuelle et reproductive.",
     audiences: ["Les femmes et les filles-mères", "Les jeunes et les adolescents", "Les communautés et leurs leaders"],

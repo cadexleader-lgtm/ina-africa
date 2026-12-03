@@ -25,7 +25,7 @@ const AREA_ICONS: Record<string, LucideIcon> = {
   "environnement-et-resilience-climatique": Leaf,
   "developpement-local-durable": Sprout,
   "innovation-sociale": Lightbulb,
-  // Les 7 domaines d'intervention (27/11/2026).
+  // Les 8 domaines d'intervention.
   formation: GraduationCap,
   intermediation: Scale,
   "autonomisation-economique-des-femmes": HandCoins,
