@@ -329,6 +329,19 @@ export const DONATE_TEXT = {
       cause
         ? `Votre don de ${amount} pour « ${cause} » est bien arrivé. Il rejoint l'action de INA-AFRICA sur le terrain, au Bénin.`
         : `Votre don de ${amount} est bien arrivé. Il rejoint l'action de INA-AFRICA sur le terrain, au Bénin.`,
+    lead: "Vous venez de faire une belle action.",
+    heart:
+      "Grâce à des personnes comme vous, INA-AFRICA continue d'agir auprès des enfants, des orphelins, des jeunes, des femmes vulnérables et des personnes en situation de handicap.",
+    impactTitle: "Votre don rejoint des actions comme celles-ci",
+    /** Actions réellement menées par l'ONG (voir Projets → actions documentées). */
+    impact: [
+      { key: "kits", text: "Des kits scolaires remis à des élèves pour la rentrée" },
+      { key: "clothes", text: "Des kits vestimentaires offerts à des femmes vulnérables" },
+      { key: "food", text: "Des vivres distribués à des femmes vulnérables" },
+    ],
+    receipt: "Si vous l'avez demandé, le prestataire de paiement vous envoie un reçu par email.",
+    photoAlt: "Élèves et bénévoles de INA-AFRICA lors d'une remise de kits scolaires au Bénin.",
+    volunteer: "Devenir bénévole",
     testNote: "Mode test : ce don n'était qu'un essai, aucun argent n'a été prélevé.",
     shareTitle: "Multipliez votre geste",
     shareText: "Un message à vos proches peut faire naître d'autres dons. Partagez en un clic :",
