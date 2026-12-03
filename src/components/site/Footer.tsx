@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Check, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
 import { CopyrightYear } from "@/components/site/CopyrightYear";
 import { Logo } from "@/components/site/Logo";
@@ -157,7 +157,7 @@ export async function Footer({ newsletter }: FooterProps) {
             />
           </div>
 
-          <nav aria-label={T.a11y.footerNav} className="grid grid-cols-2 gap-8 sm:col-span-2 lg:col-span-4 lg:gap-10">
+          <nav aria-label={T.a11y.footerNav} className="grid grid-cols-2 gap-8 sm:col-span-2 lg:col-span-8 lg:gap-10">
             <Column title={f.line("navTitle")}>
               <ul className="flex flex-col gap-3">
                 {FOOTER_NAV.map((item) => (
@@ -182,22 +182,31 @@ export async function Footer({ newsletter }: FooterProps) {
             </Column>
           </nav>
 
-          {areas.length > 0 && (
-            <div className="sm:col-span-2 lg:col-span-4">
-              <Column title={f.line("areasTitle")}>
-                <ul className="flex flex-col gap-3">
-                  {areas.map((area) => (
-                    <li key={area.id}>
-                      <Link href={`/domaines/${area.slug}`} className={LINK}>
-                        {area.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </Column>
-            </div>
-          )}
         </div>
+
+        {/* Domaines d'intervention : coche, titre et une courte précision, sur 2 colonnes. */}
+        {areas.length > 0 && (
+          <section aria-labelledby="pied-domaines" className="mt-12 border-t border-white/15 pt-10">
+            <h2 id="pied-domaines" className="mb-6 text-h4">
+              {f.line("areasTitle")}
+            </h2>
+            <ul className="grid gap-x-10 gap-y-5 md:grid-cols-2">
+              {areas.map((area) => (
+                <li key={area.id} className="flex gap-3">
+                  <span aria-hidden="true" className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-gold text-brand">
+                    <Check className="size-3.5" strokeWidth={3} />
+                  </span>
+                  <div className="min-w-0">
+                    <Link href={`/domaines/${area.slug}`} className={`${LINK} font-semibold`}>
+                      {area.title}
+                    </Link>
+                    {area.summary && <p className="mt-1 line-clamp-1 text-muted-inverse md:line-clamp-2">{area.summary}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <div className="mt-14 flex flex-col gap-4 border-t border-white/15 pt-8 md:flex-row md:items-center md:justify-between">
           <p className="text-muted-inverse">

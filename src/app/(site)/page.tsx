@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { HomeAbout } from "@/components/home/HomeAbout";
 import { HomeAchievements } from "@/components/home/HomeAchievements";
+import { HomeEvent } from "@/components/home/HomeEvent";
 import { HomeSlogan } from "@/components/home/HomeSlogan";
 import { HomeAreas } from "@/components/home/HomeAreas";
 import { HomeCallToAction } from "@/components/home/HomeCallToAction";
@@ -63,6 +64,7 @@ export default async function HomePage() {
     <>
       <JsonLd data={homeJsonLd(settings)} />
       <HomeHero top={home.section("haut")} slideshow={home.section("diaporama")} photos={home.section("photos")} />
+      <HomeEvent />
       <HomeAbout s={home.section("presentation")} />
       <HomeVision s={home.section("vision")} missions={about.section("missions").list("items")} />
       <HomeAreas s={home.section("piliers")} areas={areas} />

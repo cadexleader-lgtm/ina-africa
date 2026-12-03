@@ -4,6 +4,7 @@ import { cacheLife, cacheTag } from "next/cache";
 
 import type { CampaignProgress, DonationCampaign } from "@/lib/types/content";
 import { EMPTY_DOC, richTextDocSchema, type RichTextDoc } from "@/lib/validation/rich-text";
+import { eventPosterFor } from "@/content/fr/events";
 import { getReader, logReadError, toImage } from "@/server/data/reader";
 import { TAGS } from "@/server/data/tags";
 
@@ -35,7 +36,7 @@ function toCampaign(row: CampaignRow): DonationCampaign {
     title: row.title,
     summary: row.summary,
     content: parsed.success ? (parsed.data as RichTextDoc) : EMPTY_DOC,
-    cover: toImage(row.cover_image_path, row.cover_image_alt, row.title),
+    cover: toImage(row.cover_image_path, row.cover_image_alt, row.title) ?? eventPosterFor(row.slug),
     goalAmount: row.goal_amount === null ? null : Number(row.goal_amount),
     startsOn: row.starts_on,
     endsOn: row.ends_on,

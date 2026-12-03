@@ -3,6 +3,7 @@ import {
   GraduationCap,
   HandCoins,
   HeartPulse,
+  Stethoscope,
   Leaf,
   Lightbulb,
   Scale,
@@ -32,6 +33,7 @@ const AREA_ICONS: Record<string, LucideIcon> = {
   "lutte-contre-le-travail-des-enfants": HeartPulse,
   "sauvegarde-de-l-environnement": Leaf,
   "lutte-contre-le-rechauffement-climatique": Sprout,
+  sante: Stethoscope,
 };
 
 export function areaIcon(slug: string | null | undefined): LucideIcon {

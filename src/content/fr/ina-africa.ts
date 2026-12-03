@@ -154,7 +154,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     text: "Une séance d'échanges avec les chefs de quartier, les leaders d'opinion et les leaders religieux pour expliquer la loi 2021-12 sur la santé sexuelle et reproductive.",
     audience: "Chefs de quartier, leaders d'opinion et religieux",
     place: "Godomey",
-    areaSlug: "formation",
+    areaSlug: "sante",
   },
 ];
 
@@ -337,6 +337,24 @@ export const AREAS: OfficialArea[] = [
     description:
       "INA-AFRICA contribue à la lutte contre le réchauffement climatique en sensibilisant les communautés à ses causes et à ses effets, et en encourageant des pratiques plus durables.\n\nL'ONG veut aider les communautés à mieux résister aux changements du climat et à devenir actrices de solutions pour leur avenir.",
     actions: ["Sensibilisation au changement climatique", "Pratiques durables", "Résilience des communautés"],
+  },
+  // 8e domaine demandé par l'ONG le 01/12/2026. Textes tirés des objectifs
+  // (art. 10) et des actions de l'ONG : À FAIRE VALIDER par l'ONG.
+  {
+    slug: "sante",
+    title: "Santé",
+    summary:
+      "Informer et sensibiliser les populations pour qu'elles prennent soin de leur santé, notamment la santé sexuelle et reproductive.",
+    problem:
+      "Faute d'informations fiables, beaucoup de familles, de jeunes et de femmes connaissent mal leurs droits et les gestes qui protègent leur santé, en particulier en matière de santé sexuelle et reproductive.",
+    audiences: ["Les femmes et les filles-mères", "Les jeunes et les adolescents", "Les communautés et leurs leaders"],
+    description:
+      "INA-AFRICA veut contribuer à une bonne santé des populations en leur fournissant les informations essentielles pour leur bien.\n\nL'ONG mène des actions de sensibilisation aux droits et à la santé sexuels et reproductifs, avec les chefs de quartier, les leaders d'opinion et les leaders religieux, par exemple pour expliquer la loi 2021-12 sur la santé sexuelle et reproductive.",
+    actions: [
+      "Sensibilisation aux droits et à la santé sexuels et reproductifs",
+      "Information des populations",
+      "Échanges avec les leaders communautaires et religieux",
+    ],
   },
 ];
 
