@@ -86,6 +86,47 @@ export const PROVISIONAL_IMAGES = {
     hasSmall: true,
     provisional: true,
   },
+  // Santé : photos transmises par l'utilisateur le 03/12/2026 (origine à confirmer).
+  santeMereBebeSourire: {
+    path: "/images/provisoires/sante-mere-bebe-sourire.webp",
+    alt: "Une mère sourit, son bébé sur les genoux, face à une agente de santé.",
+    width: 720,
+    height: 476,
+    hasSmall: true,
+    provisional: true,
+  },
+  santeSeanceInformation: {
+    path: "/images/provisoires/sante-seance-information.webp",
+    alt: "Une agente de santé anime une séance d'information devant des femmes et leurs enfants.",
+    width: 720,
+    height: 476,
+    hasSmall: true,
+    provisional: true,
+  },
+  santeMereBonnetRose: {
+    path: "/images/provisoires/sante-mere-bonnet-rose.webp",
+    alt: "Une mère souriante porte son bébé au bonnet rose devant un centre de santé.",
+    width: 720,
+    height: 476,
+    hasSmall: true,
+    provisional: true,
+  },
+  santeMereEnfantPagne: {
+    path: "/images/provisoires/sante-mere-enfant-pagne.webp",
+    alt: "Une mère veille sur son enfant enveloppé dans un pagne, dans un centre de santé.",
+    width: 720,
+    height: 477,
+    hasSmall: true,
+    provisional: true,
+  },
+  santeMereEnfantRideauBleu: {
+    path: "/images/provisoires/sante-mere-enfant-rideau-bleu.webp",
+    alt: "Une jeune mère tient son enfant dans ses bras.",
+    width: 720,
+    height: 456,
+    hasSmall: true,
+    provisional: true,
+  },
 } as const satisfies Record<string, ProvisionalImage>;
 
 /**
@@ -110,6 +151,7 @@ export const PROVISIONAL_AREA_IMAGES: Partial<Record<string, SiteImage>> = {
   // Photos libres (Wikimedia Commons), mention « Photo d'illustration » automatique.
   "sauvegarde-de-l-environnement": illustrationAsProvisional("/images/illustrations/reboisement-natitingou.webp"),
   "lutte-contre-le-rechauffement-climatique": illustrationAsProvisional("/images/illustrations/inondation-cotonou.webp"),
+  sante: PROVISIONAL_IMAGES.santeMereBebeSourire,
 }
 
 /** Deux photos libres en plus par domaine (cartes de la page Domaines), tant que l'admin n'en a pas choisi. */
@@ -120,6 +162,7 @@ export const PROVISIONAL_AREA_GALLERY: Partial<Record<string, SiteImage[]>> = {
   "autonomisation-economique-des-femmes": [ill("femmes-gastronomie"), ill("femmes-cuisine")],
   "insertion-socio-professionnelle": [ill("apprenti-technicien"), ill("egalite-femme-moto")],
   "lutte-contre-le-travail-des-enfants": [ill("ecolieres-jeux"), ill("fille-velo")],
+  sante: [PROVISIONAL_IMAGES.santeSeanceInformation, PROVISIONAL_IMAGES.santeMereBonnetRose],
 };
 
 /**
@@ -130,6 +173,8 @@ export const HOME_PHOTOS: {
   hero: SiteImage;
   heroSlides: Record<"femmes" | "jeunes" | "sante" | "inclusion", SiteImage>;
   presentation: SiteImage;
+  /** Section « Nos objectifs » de l'accueil : deux photos à droite du titre. */
+  objectives: SiteImage[];
   callToAction: SiteImage;
   /** Grand fond du haut de l'accueil : photos d'illustration HD qui défilent (8). */
   heroGallery: SiteImage[];
@@ -144,6 +189,7 @@ export const HOME_PHOTOS: {
     inclusion: illustrationAsProvisional("/images/illustrations/egalite-femme-moto.webp"),
   },
   presentation: PROVISIONAL_IMAGES.enfantsFauteuil,
+  objectives: [PROVISIONAL_IMAGES.santeMereEnfantRideauBleu, PROVISIONAL_IMAGES.santeMereEnfantPagne],
   callToAction: REAL_PHOTOS.kitsHandOver,
   heroGallery: [
     "ecolieres-jeux",
