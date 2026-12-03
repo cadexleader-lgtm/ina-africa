@@ -251,7 +251,7 @@ export const membershipSchema = z.object({
   phone: phoneField,
   city: requiredLine("Indiquez votre ville.", LIMITS.city),
   profession: requiredLine("Indiquez votre profession ou vos études.", LIMITS.profession),
-  motivation: optionalText(LIMITS.motivation),
+  motivation: requiredText("Dites-nous en quelques mots pourquoi vous souhaitez devenir membre.", LIMITS.motivation),
   consent: consentField,
 });
 

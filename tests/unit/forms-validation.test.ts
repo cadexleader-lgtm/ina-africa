@@ -82,13 +82,16 @@ describe("formulaires Nous rejoindre", () => {
     if (!missing.ok) expect(Object.keys(missing.fieldErrors).sort()).toEqual(["motivation", "profession", "skills"]);
   });
 
-  it("membre : ville obligatoire, motivation facultative, email en minuscules", () => {
-    const result = validate(membershipSchema, { ...base, city: "Cotonou", profession: "Commerçante" });
+  it("membre : ville et motivation obligatoires, email en minuscules", () => {
+    const result = validate(membershipSchema, { ...base, city: "Cotonou", profession: "Commerçante", motivation: "Aider les femmes du quartier" });
     expect(result.ok).toBe(true);
     if (result.ok) {
       expect(result.data.email).toBe("koffi@exemple.bj");
-      expect(result.data.motivation).toBeUndefined();
+      expect(result.data.motivation).toBe("Aider les femmes du quartier");
     }
+    const missing = validate(membershipSchema, { ...base, city: "Cotonou", profession: "Commerçante", motivation: "  " });
+    expect(missing.ok).toBe(false);
+    if (!missing.ok) expect(missing.fieldErrors.motivation).toBe("Dites-nous en quelques mots pourquoi vous souhaitez devenir membre.");
   });
 
   it("partenaire : type de collaboration limité à partenariat ou sponsoring", () => {
