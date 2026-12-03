@@ -115,10 +115,10 @@ export const PROVISIONAL_AREA_IMAGES: Partial<Record<string, SiteImage>> = {
 /** Deux photos libres en plus par domaine (cartes de la page Domaines), tant que l'admin n'en a pas choisi. */
 const ill = (name: string) => illustrationAsProvisional(`/images/illustrations/${name}.webp`);
 export const PROVISIONAL_AREA_GALLERY: Partial<Record<string, SiteImage[]>> = {
-  formation: [ill("apprenti-technicien"), ill("couturiere-benin")],
+  formation: [ill("apprenti-technicien"), ill("alphabetisation")],
   intermediation: [ill("femmes-gastronomie"), ill("ecolieres-jeux")],
-  "autonomisation-economique-des-femmes": [ill("femmes-gastronomie"), ill("couturiere-benin")],
-  "insertion-socio-professionnelle": [ill("sport-handicap"), ill("apprenti-technicien")],
+  "autonomisation-economique-des-femmes": [ill("femmes-gastronomie"), ill("femmes-cuisine")],
+  "insertion-socio-professionnelle": [ill("apprenti-technicien"), ill("egalite-femme-moto")],
   "lutte-contre-le-travail-des-enfants": [ill("ecolieres-jeux"), ill("fille-velo")],
 };
 
@@ -141,7 +141,7 @@ export const HOME_PHOTOS: {
     femmes: REAL_PHOTOS.womenDayPortrait,
     jeunes: illustrationAsProvisional("/images/illustrations/apprenti-technicien.webp"),
     sante: REAL_PHOTOS.womenDaySpeaker,
-    inclusion: illustrationAsProvisional("/images/illustrations/sport-handicap.webp"),
+    inclusion: illustrationAsProvisional("/images/illustrations/egalite-femme-moto.webp"),
   },
   presentation: PROVISIONAL_IMAGES.enfantsFauteuil,
   callToAction: REAL_PHOTOS.kitsHandOver,

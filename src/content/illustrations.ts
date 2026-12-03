@@ -125,18 +125,6 @@ export const ILLUSTRATIONS: Illustration[] = [
     },
   },
   {
-    path: "/images/illustrations/couturiere-benin.webp",
-    alt: "Une couturière béninoise à sa machine, dans son atelier.",
-    width: 1920,
-    height: 1280,
-    credit: {
-      author: "Megnon",
-      ...CC_BY_SA_4,
-      title: "Une couturière Béninoise",
-      sourceUrl: "https://commons.wikimedia.org/wiki/File:Une_couturi%C3%A8re_B%C3%A9ninoise.jpg",
-    },
-  },
-  {
     path: "/images/illustrations/apprenti-technicien.webp",
     alt: "Un jeune apprenti répare un téléphone dans un atelier à Cotonou.",
     width: 1920,
@@ -182,18 +170,6 @@ export const ILLUSTRATIONS: Illustration[] = [
       ...CC_BY_SA_4,
       title: "Fille vélo Bohicon",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:Fille_v%C3%A9lo_Bohicon.jpg",
-    },
-  },
-  {
-    path: "/images/illustrations/sport-handicap.webp",
-    alt: "Des joueuses de basket en fauteuil roulant pendant un match au Bénin.",
-    width: 1920,
-    height: 1375,
-    credit: {
-      author: "DEGAN Gabin",
-      ...CC_BY_SA_4,
-      title: "DEGAN Gabin ( disabled sports)",
-      sourceUrl: "https://commons.wikimedia.org/wiki/File:DEGAN_Gabin_%28_disabled_sports%29.jpg",
     },
   },
   {
