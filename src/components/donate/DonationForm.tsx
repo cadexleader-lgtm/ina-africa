@@ -179,6 +179,7 @@ export function DonationForm({
       submitLabel={validAmount ? O.submitWithAmount(formatFcfa(validAmount)) : O.submit}
       submittingLabel={O.submitting}
       submitIcon={<Heart aria-hidden="true" />}
+      footer={<PaymentMethods bankTransfer={bankTransfer} />}
       renderCheckout={(state) => {
         const editHref = campaign ? `/faire-un-don/${encodeURIComponent(campaign.slug)}` : "/faire-un-don";
         if (state.checkout?.provider === "fedapay") return <FedapayRedirect checkout={state.checkout} editHref={editHref} />;
@@ -219,7 +220,6 @@ export function DonationForm({
             <TextAreaField field={field} name="donorMessage" label={O.message} maxLength={LIMITS.donorMessage} rows={3} />
           </fieldset>
           <ConsentField field={field} />
-          <PaymentMethods bankTransfer={bankTransfer} />
           <div className="flex gap-3 rounded-card border border-success/30 bg-success-50 p-4">
             <ShieldCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-success" />
             <div className="flex flex-col gap-1 text-small text-ink">

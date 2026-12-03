@@ -264,8 +264,6 @@ export const DONATE_TEXT = {
     providerNote: (provider: string) => `Don sécurisé par ${provider}`,
     /** Moyens acceptés par la fenêtre KKiaPay (le donateur choisit dans cette fenêtre). */
     methodsTitle: "Moyens de paiement acceptés",
-    methodMobile: "Mobile Money",
-    methodCard: "Carte bancaire",
     methodBank: "Virement bancaire",
     methodBankLink: "Voir les coordonnées",
     methodsNote: "Mobile Money ou carte : vous choisissez dans la page de paiement sécurisée, juste après.",

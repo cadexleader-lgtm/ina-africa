@@ -49,6 +49,8 @@ type PublicFormProps = {
   className?: string;
   /** Affiché à la place du formulaire quand l'action répond « checkout » (paiement à ouvrir). */
   renderCheckout?: (state: FormState) => ReactNode;
+  /** Affiché sous le bouton d'envoi (ex. logos des moyens de paiement). */
+  footer?: ReactNode;
   children: (field: FieldHelpers) => ReactNode;
 };
 
@@ -77,6 +79,7 @@ export function PublicForm({
   fullWidthSubmit = false,
   className,
   renderCheckout,
+  footer,
   children,
 }: PublicFormProps) {
   const [state, formAction, pending] = useActionState(action, INITIAL_FORM_STATE);
@@ -195,6 +198,7 @@ export function PublicForm({
           {submitLabel}
         </Button>
       </div>
+      {footer}
     </form>
   );
 }
