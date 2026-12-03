@@ -58,12 +58,12 @@ export function SloganBanner({
       <SunRays className="absolute -bottom-40 -left-32 -z-10 hidden size-[24rem] text-brand-2/15 md:block" />
       <span aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1.5 bg-gold" />
 
-      <div className="mx-auto w-full max-w-[60rem] px-gutter py-14 text-center sm:py-16 lg:py-20">
+      <div className="mx-auto w-full max-w-[60rem] px-gutter py-9 text-center sm:py-14 lg:py-20">
         <Reveal>
           {kicker && <p className="font-heading text-small font-semibold tracking-[0.22em] text-gold-light uppercase">{kicker}</p>}
           <Heading
             id={`${id}-titre`}
-            className="mt-4 font-heading text-[clamp(2rem,1.1rem+4vw,3.75rem)] leading-[1.08] font-bold text-balance text-white"
+            className="mt-3 font-heading text-[clamp(1.7rem,1rem+4vw,3.75rem)] leading-[1.08] font-bold text-balance text-white sm:mt-4"
           >
             {start}
             <span className="relative inline-block text-gold-light">
@@ -75,7 +75,7 @@ export function SloganBanner({
           </Heading>
           {text && <p className="mx-auto mt-8 max-w-[38rem] text-lead text-muted-inverse">{text}</p>}
           {action && (
-            <div className="mt-9 flex justify-center">
+            <div className="mt-7 flex justify-center sm:mt-9">
               <LinkButton href={action.href} variant="donate" size="lg" iconLeft={<Heart aria-hidden="true" />}>
                 {action.label}
               </LinkButton>

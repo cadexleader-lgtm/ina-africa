@@ -24,17 +24,32 @@ type PageIntroProps = {
   id?: string;
   /** Photo d'illustration en fond (à droite, fondue dans l'ivoire). */
   backdrop?: ImageSource;
+  /** Cadrage de la photo de fond (voir HeaderBackdrop). */
+  backdropFocus?: { mobile?: string; desktop?: string };
+  /** Bandeau photo plus haut sur téléphone (photo en hauteur). */
+  backdropTall?: boolean;
   /** Sans photo : grand logo officiel à droite (page Contact). */
   logoBackdrop?: boolean;
   children?: ReactNode;
 };
 
 /** En-tête des pages formulaires et dons : fil d'Ariane, libellé, titre, introduction. */
-export function PageIntro({ title, eyebrow, intro, breadcrumbs, id = "page-titre", backdrop, logoBackdrop = false, children }: PageIntroProps) {
+export function PageIntro({
+  title,
+  eyebrow,
+  intro,
+  breadcrumbs,
+  id = "page-titre",
+  backdrop,
+  backdropFocus,
+  backdropTall = false,
+  logoBackdrop = false,
+  children,
+}: PageIntroProps) {
   return (
     <section aria-labelledby={id} className="relative isolate overflow-hidden border-b border-line bg-ivory">
       {backdrop ? (
-        <HeaderBackdrop image={backdrop} />
+        <HeaderBackdrop image={backdrop} focus={backdropFocus} tallOnMobile={backdropTall} />
       ) : logoBackdrop ? (
         <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[42%] items-center justify-center md:flex">
           {/* Logo officiel, jamais recoloré. */}
