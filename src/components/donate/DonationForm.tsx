@@ -32,6 +32,8 @@ type DonationFormProps = {
   testMode?: boolean;
   /** Prestataire actif (texte du bandeau de test). */
   providerId?: "kkiapay" | "fedapay";
+  /** Coordonnées bancaires saisies par l'ONG (virement affiché parmi les moyens de paiement). */
+  bankTransfer?: boolean;
   campaign?: { slug: string; title: string };
 };
 
@@ -143,6 +145,7 @@ export function DonationForm({
   providerLabel,
   testMode = false,
   providerId = "kkiapay",
+  bankTransfer = false,
   campaign,
 }: DonationFormProps) {
   const O = DONATE_TEXT.online;
@@ -216,7 +219,7 @@ export function DonationForm({
             <TextAreaField field={field} name="donorMessage" label={O.message} maxLength={LIMITS.donorMessage} rows={3} />
           </fieldset>
           <ConsentField field={field} />
-          <PaymentMethods />
+          <PaymentMethods bankTransfer={bankTransfer} />
           <div className="flex gap-3 rounded-card border border-success/30 bg-success-50 p-4">
             <ShieldCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-success" />
             <div className="flex flex-col gap-1 text-small text-ink">

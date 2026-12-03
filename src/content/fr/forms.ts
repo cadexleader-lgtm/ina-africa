@@ -264,11 +264,11 @@ export const DONATE_TEXT = {
     providerNote: (provider: string) => `Don sécurisé par ${provider}`,
     /** Moyens acceptés par la fenêtre KKiaPay (le donateur choisit dans cette fenêtre). */
     methodsTitle: "Moyens de paiement acceptés",
-    methods: [
-      { key: "mobile", label: "Mobile Money", detail: "MTN · Moov · Celtiis" },
-      { key: "card", label: "Carte bancaire", detail: "Visa · Mastercard" },
-    ],
-    methodsNote: "Vous choisissez votre moyen de paiement dans la fenêtre sécurisée, juste après.",
+    methodMobile: "Mobile Money",
+    methodCard: "Carte bancaire",
+    methodBank: "Virement bancaire",
+    methodBankLink: "Voir les coordonnées",
+    methodsNote: "Mobile Money ou carte : vous choisissez dans la page de paiement sécurisée, juste après.",
     testTitle: "Paiement en ligne en phase de test",
     testText:
       "Le paiement en ligne est en cours d'essai : aucun argent n'est prélevé et aucun don n'est enregistré. Pour faire un vrai don aujourd'hui, utilisez Mobile Money avec les numéros indiqués sur cette page. Pour essayer la fenêtre de paiement, seuls les numéros de test de KKiaPay fonctionnent (MTN 97000000, Moov 95000000) : un vrai numéro est refusé.",

@@ -72,7 +72,7 @@ export function OfflineInstructions({
   }
 
   return (
-    <div>
+    <div id="dons-hors-ligne" className="scroll-mt-24">
       <Heading className={compact ? "text-h4" : "text-h3"}>{O.title}</Heading>
       {!compact && <p className="mt-2 text-muted">{O.intro}</p>}
       <ul className={cn("mt-5 grid gap-4", !compact && "sm:grid-cols-2")}>

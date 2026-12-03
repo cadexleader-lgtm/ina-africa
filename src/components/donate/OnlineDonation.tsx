@@ -48,6 +48,7 @@ export function OnlineDonation({
       providerLabel={provider.label}
       testMode={provider.mode === "sandbox"}
       providerId={provider.id}
+      bankTransfer={settings.offlineDonationInstructions.some((item) => item.method === "bank_transfer")}
       campaign={campaign}
     />
   );
