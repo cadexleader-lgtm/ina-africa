@@ -219,7 +219,7 @@ export function HeroSlideshow({
             )}
           />
           {ownPhotos && (
-            <div className="absolute inset-x-0 bottom-14 z-20 px-6 sm:bottom-16 lg:bottom-20 lg:px-10">
+            <div className="absolute inset-x-0 bottom-11 z-20 px-6 sm:bottom-12 lg:bottom-14 lg:px-10">
               <div className="grid">
                 {photos.map((photo, i) =>
                   galleryCaptions[i] ? (
@@ -227,7 +227,7 @@ export function HeroSlideshow({
                       key={`legende-${photo.path}-${i}`}
                       aria-hidden={i !== shownPhoto}
                       className={cn(
-                        "[grid-area:1/1] max-w-[30rem] font-heading text-h3 leading-tight font-semibold text-white text-outline sm:text-h2",
+                        "[grid-area:1/1] max-w-[30rem] font-heading text-h3 leading-tight font-semibold text-white italic text-outline sm:text-h2",
                         "transition-[opacity,translate] duration-1000 ease-out motion-reduce:transition-none",
                         i === shownPhoto ? "translate-y-0 opacity-100 delay-500" : "translate-y-4 opacity-0",
                       )}
@@ -246,7 +246,7 @@ export function HeroSlideshow({
                     <Heart aria-hidden="true" className="size-5 fill-brand" />
                     {galleryAction.label}
                   </a>
-                  <span className="text-outline text-small font-semibold text-white">{galleryAction.note}</span>
+                  <span className="text-outline text-small font-semibold text-white italic">{galleryAction.note}</span>
                 </div>
               )}
             </div>
