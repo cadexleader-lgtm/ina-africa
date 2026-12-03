@@ -68,11 +68,9 @@ export default async function DonatePage() {
       <SloganBanner
         id="slogan-don"
         headingAs="p"
-        priority
         slogan={slogan.line("slogan")}
         kicker={slogan.line("kicker")}
         text={slogan.text("text")}
-        image={slogan.image("image")}
         action={slogan.line("action") ? { label: slogan.line("action"), href: "#votre-don" } : null}
       />
       <PageIntro

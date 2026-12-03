@@ -2,12 +2,31 @@ import { Heart } from "lucide-react";
 
 import { LinkButton } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { ResponsiveImage, type ImageSource } from "@/components/ui/ResponsiveImage";
+
+/** Fin du slogan mise en valeur (les 3 derniers mots : « une nouvelle page »). */
+function splitSlogan(slogan: string): [string, string] {
+  const words = slogan.trim().split(/\s+/);
+  if (words.length < 5) return ["", slogan];
+  return [words.slice(0, -3).join(" ") + " ", words.slice(-3).join(" ")];
+}
+
+/** Rayons du soleil du logo, en filigrane. */
+function SunRays({ className }: { className: string }) {
+  const rays = Array.from({ length: 24 }, (_, index) => (index * 360) / 24);
+  return (
+    <svg aria-hidden="true" viewBox="-100 -100 200 200" className={className}>
+      <circle r="26" fill="currentColor" />
+      {rays.map((angle) => (
+        <line key={angle} x1="0" y1="-38" x2="0" y2={angle % 30 === 0 ? -96 : -78} stroke="currentColor" strokeWidth="5" strokeLinecap="round" transform={`rotate(${angle})`} />
+      ))}
+    </svg>
+  );
+}
 
 /**
- * Grand bandeau photo avec le slogan de l'ONG en très gros, posé sur la
- * photo (comme les pages de don des grandes ONG). Zoom lent sur la photo,
- * voile sombre en bas : le texte blanc reste lisible sur toute image.
+ * Bandeau du slogan de l'ONG, sans photo : fond bleu nuit, rayons dorés du
+ * logo en filigrane, slogan en grand avec sa fin en or, trait souligné et
+ * bouton de don. Textes modifiables dans Pages du site (section « Slogan »).
  *
  * `headingAs="p"` quand le bandeau précède le titre (h1) de la page.
  */
@@ -16,21 +35,18 @@ export function SloganBanner({
   slogan,
   kicker,
   text,
-  image,
   action,
   headingAs: Heading = "h2",
-  priority = false,
 }: {
   id: string;
   slogan: string;
   kicker?: string | null;
   text?: string | null;
-  image: ImageSource | null;
   action?: { label: string; href: string } | null;
   headingAs?: "h2" | "p";
-  priority?: boolean;
 }) {
   if (!slogan) return null;
+  const [start, highlight] = splitSlogan(slogan);
   return (
     <section
       id={id}
@@ -38,27 +54,28 @@ export function SloganBanner({
       aria-labelledby={Heading === "h2" ? `${id}-titre` : undefined}
       className="relative isolate overflow-hidden bg-brand"
     >
-      {image && (
-        <div className="absolute inset-0 -z-10 motion-safe:animate-[kenburns-a_20s_ease-in-out_infinite_alternate]">
-          <ResponsiveImage image={image} fill priority={priority} sizes="100vw" focus="50% 40%" labelPosition="top-left" />
-        </div>
-      )}
-      <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/45 to-black/5" />
-      <span aria-hidden="true" className="absolute inset-y-0 left-0 -z-10 hidden w-2/3 bg-gradient-to-r from-black/45 to-transparent md:block" />
+      <SunRays className="absolute -top-28 -right-28 -z-10 size-[22rem] text-gold/15 motion-safe:animate-[spin_120s_linear_infinite] sm:size-[30rem]" />
+      <SunRays className="absolute -bottom-40 -left-32 -z-10 hidden size-[24rem] text-brand-2/15 md:block" />
+      <span aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1.5 bg-gold" />
 
-      <div className="mx-auto flex min-h-[24rem] w-full max-w-[75rem] flex-col justify-end px-gutter pt-24 pb-12 sm:min-h-[28rem] lg:min-h-[34rem] lg:pb-16">
+      <div className="mx-auto w-full max-w-[60rem] px-gutter py-14 text-center sm:py-16 lg:py-20">
         <Reveal>
-          {kicker && <p className="text-outline font-heading text-small font-semibold tracking-[0.18em] text-white uppercase">{kicker}</p>}
+          {kicker && <p className="font-heading text-small font-semibold tracking-[0.22em] text-gold-light uppercase">{kicker}</p>}
           <Heading
             id={`${id}-titre`}
-            className="text-outline mt-3 max-w-[16ch] font-heading text-[clamp(2.25rem,1.1rem+4.6vw,4.75rem)] leading-[1.04] font-bold text-white"
+            className="mt-4 font-heading text-[clamp(2rem,1.1rem+4vw,3.75rem)] leading-[1.08] font-bold text-balance text-white"
           >
-            {slogan}
+            {start}
+            <span className="relative inline-block text-gold-light">
+              {highlight}
+              <svg aria-hidden="true" viewBox="0 0 300 16" preserveAspectRatio="none" className="absolute -bottom-3 left-0 h-3 w-full text-gold">
+                <path d="M3 11 C 70 3, 150 3, 297 9" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+              </svg>
+            </span>
           </Heading>
-          <span aria-hidden="true" className="mt-6 block h-1.5 w-24 rounded-full bg-gold" />
-          {text && <p className="text-outline mt-5 max-w-[38rem] text-lead text-white">{text}</p>}
+          {text && <p className="mx-auto mt-8 max-w-[38rem] text-lead text-muted-inverse">{text}</p>}
           {action && (
-            <div className="mt-8">
+            <div className="mt-9 flex justify-center">
               <LinkButton href={action.href} variant="donate" size="lg" iconLeft={<Heart aria-hidden="true" />}>
                 {action.label}
               </LinkButton>

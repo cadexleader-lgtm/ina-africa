@@ -10,7 +10,6 @@ export function HomeSlogan({ s }: { s: ResolvedSection }) {
       slogan={s.line("slogan")}
       kicker={s.line("kicker")}
       text={s.text("text")}
-      image={s.image("image")}
       action={action ? { label: action, href: "/faire-un-don" } : null}
     />
   );
