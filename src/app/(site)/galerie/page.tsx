@@ -18,6 +18,8 @@ import { parsePage } from "@/components/pages/page-helpers";
 import { PAGES } from "@/content/fr/pages";
 import { ORG } from "@/content/fr/site";
 import { listGalleryItems } from "@/server/data/site";
+import { POSTERS, posterPath } from "@/content/posters";
+import { formatDate } from "@/lib/format";
 
 const T = PAGES.gallery;
 
@@ -61,6 +63,7 @@ export default async function GalleryPage({ searchParams }: PageProps<"/galerie"
         </Container>
       </Section>
       <NgoAlbums />
+      <NgoPosters />
       <PageCallToAction id="galerie-soutenir" explore="projects" flushTop />
     </>
   );
@@ -106,6 +109,41 @@ const ALBUMS: { id: string; title: string; photos: ImageRef[] }[] = [
   { id: "kits-scolaires-2025", title: "Distribution de kits scolaires dans trois écoles (26 septembre 2025)", photos: SCHOOL_KITS_2025_PHOTOS },
   { id: "lancement-2023", title: "Lancement officiel des activités de l'ONG (26 août 2023)", photos: LAUNCH_2023_PHOTOS },
 ];
+
+/** Affiches et messages de l'ONG, montrés en entier (sans recadrage) ; un clic ouvre l'affiche en grand. */
+function NgoPosters() {
+  return (
+    <Section labelledBy="galerie-affiches">
+      <Container>
+        <h2 id="galerie-affiches" className="text-h2">
+          Nos affiches et messages
+        </h2>
+        <p className="mt-3 max-w-measure text-lead text-muted">Les messages publiés par INA-AFRICA au fil de l&apos;année.</p>
+        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {POSTERS.map((poster) => (
+            <li key={poster.key}>
+              <figure className="flex h-full flex-col overflow-hidden rounded-card border border-line bg-white shadow-card">
+                <a href={posterPath(poster.key)} target="_blank" rel="noopener" className="flex aspect-square items-center justify-center bg-ivory p-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- affiche entière, sans recadrage */}
+                  <img src={posterPath(poster.key, true)} alt={poster.alt} loading="lazy" decoding="async" className="max-h-full max-w-full object-contain" />
+                  <span className="sr-only"> (ouvrir l&apos;affiche en grand, nouvel onglet)</span>
+                </a>
+                <figcaption className="flex flex-col gap-1 p-4">
+                  <span className="font-semibold text-brand">{poster.title}</span>
+                  {poster.date && (
+                    <time dateTime={poster.date} className="text-small text-muted">
+                      {formatDate(poster.date)}
+                    </time>
+                  )}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </Section>
+  );
+}
 
 function NgoAlbums() {
   return (
