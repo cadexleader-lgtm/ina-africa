@@ -1,17 +1,12 @@
-import { Link2 } from "lucide-react";
-
-import { CopyLinkButton } from "@/components/site/CopyLinkButton";
+import { ShareActions } from "@/components/site/ShareActions";
 
 import { Panel } from "./ui";
 
-/** Lien public à partager (appel aux dons actif), avec un bouton de copie. */
-export function ShareLinkPanel({ url }: { url: string }) {
+/** Lien public d'un contenu publié (appel aux dons, projet, actualité), prêt à partager. */
+export function ShareLinkPanel({ url, title }: { url: string; title: string }) {
   return (
     <Panel title="Lien à partager">
-      <p className="text-small break-all text-ink">{url}</p>
-      <div>
-        <CopyLinkButton url={url} icon={<Link2 />} />
-      </div>
+      <ShareActions url={url} title={title} />
     </Panel>
   );
 }

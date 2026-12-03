@@ -29,7 +29,7 @@ export default async function EditCampaignPage({ params, searchParams }: PagePro
         aside={
           <>
             <CampaignVisibility id={campaign.id} slug={campaign.slug} title={campaign.title} active={campaign.isActive} />
-            {campaign.isActive && <ShareLinkPanel url={absoluteUrl(`/faire-un-don/${campaign.slug}`)} />}
+            {campaign.isActive && <ShareLinkPanel url={absoluteUrl(`/faire-un-don/${campaign.slug}`)} title={campaign.title} />}
           </>
         }
       >

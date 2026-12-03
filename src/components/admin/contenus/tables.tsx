@@ -36,6 +36,7 @@ import type {
 import { MediaThumb } from "../media/MediaThumb";
 import { ARTICLE_STATUS_LABELS, ARTICLE_STATUS_TONES, PARTNER_KIND_LABELS, PROJECT_STATUS_LABELS } from "./labels";
 import { DeleteButton, MoveButtons, ToggleButton } from "./RowActions";
+import { ShareRowButton } from "./ShareRowButton";
 import { DataTable, RowLink, StatusBadge, VisibilityBadge } from "./ui";
 import { ACTIVE_LABELS, PUBLISH_LABELS } from "./VisibilityPanel";
 
@@ -77,6 +78,11 @@ export function ArticleTable({ articles }: { articles: AdminArticleListItem[] })
           cell: (article) => <span className="whitespace-nowrap text-small">{formatDate(article.updatedAt)}</span>,
           hideOnMobile: true,
         },
+        {
+          header: <span className="sr-only">Partager</span>,
+          cell: (article) =>
+            article.status === "published" ? <ShareRowButton path={`/actualites/${article.slug}`} title={article.title} /> : null,
+        },
       ]}
     />
   );
@@ -115,6 +121,7 @@ export function ProjectTable({ projects }: { projects: AdminProjectListItem[] })
                 labels={PUBLISH_LABELS}
                 action={(next) => setProjectPublished({ id: project.id, published: next })}
               />
+              {project.isPublished && <ShareRowButton path={`/projets/${project.slug}`} title={project.title} />}
               <EditLink href={`/admin/projets/${project.id}`} name={project.title} />
               <DeleteButton
                 name={project.title}
@@ -372,6 +379,7 @@ export function CampaignTable({ campaigns }: { campaigns: AdminCampaignListItem[
                 labels={ACTIVE_LABELS}
                 action={(next) => setCampaignActive({ id: campaign.id, active: next })}
               />
+              {campaign.isActive && <ShareRowButton path={`/faire-un-don/${campaign.slug}`} title={campaign.title} />}
               <EditLink href={`/admin/appels-aux-dons/${campaign.id}`} name={campaign.title} />
               <DeleteButton
                 name={campaign.title}
