@@ -7,8 +7,12 @@ import { CARD_LOGOS, MOBILE_MONEY_LOGOS, type PaymentLogo } from "@/content/paym
 function LogoTile({ logo }: { logo: PaymentLogo }) {
   return (
     <li className="flex h-8 w-12 items-center justify-center overflow-hidden rounded-md border border-line bg-white p-0.5" title={logo.label}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- petit logo statique */}
-      <img src={logo.src} alt={logo.label} className="max-h-full max-w-full object-contain" loading="lazy" decoding="async" />
+      {logo.src ? (
+        // eslint-disable-next-line @next/next/no-img-element -- petit logo statique
+        <img src={logo.src} alt={logo.label} className="max-h-full max-w-full object-contain" loading="lazy" decoding="async" />
+      ) : (
+        <span className="text-[0.7rem] leading-none font-bold text-brand">{logo.label}</span>
+      )}
     </li>
   );
 }
