@@ -14,14 +14,14 @@ export function HeaderBackdrop({
   image: ImageSource;
   /** Point de la photo à garder visible (ex. « 50% 0% » : le haut), téléphone et ordinateur. */
   focus?: { mobile?: string; desktop?: string };
-  /** Bandeau téléphone plus haut (4:3) pour une photo en hauteur. */
+  /** Bandeau téléphone en hauteur (4:5) : une photo en hauteur s'affiche presque entière. */
   tallOnMobile?: boolean;
 }) {
   const provisional = "provisional" in image && image.provisional;
   return (
     <>
       {/* Téléphone : la photo, nette, en bandeau au-dessus du titre (jamais pâlie derrière le texte). */}
-      <div className={`relative w-full overflow-hidden md:hidden ${tallOnMobile ? "aspect-[4/3]" : "aspect-[16/10]"}`}>
+      <div className={`relative w-full overflow-hidden md:hidden ${tallOnMobile ? "aspect-[4/5]" : "aspect-[16/10]"}`}>
         <div className="absolute inset-0 motion-safe:animate-[backdrop-zoom_18s_ease-out_both]">
           <ResponsiveImage image={image} fill focus={focus?.mobile ?? "50% 40%"} sizes="100vw" provisionalLabel="none" />
         </div>

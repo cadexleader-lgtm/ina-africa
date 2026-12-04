@@ -75,8 +75,8 @@ export default async function DonatePage() {
       />
       <PageIntro
         backdrop={backdrop}
-        // Photo en hauteur : la tête du bénévole est en haut, celle de l'élève au milieu.
-        backdropFocus={{ mobile: "50% 0%", desktop: "50% 8%" }}
+        // Photo en hauteur : le visage du bénévole en haut, l'élève et le cartable offert en dessous.
+        backdropFocus={{ mobile: "50% 30%", desktop: "50% 30%" }}
         backdropTall
         eyebrow={D.eyebrow}
         title={D.title}

@@ -48,7 +48,6 @@ export async function HomeEvent() {
             <h2 id="accueil-evenement" className="mt-3 text-h2">
               {event.title}
             </h2>
-            <p className="mt-4 font-heading text-lead font-semibold text-brand italic">« {event.slogan} »</p>
             <ul className="mt-6 flex flex-col gap-3 text-body text-ink">
               <li className="flex items-center gap-3">
                 <CalendarDays aria-hidden="true" className="size-5 shrink-0 text-link" />
@@ -67,7 +66,10 @@ export async function HomeEvent() {
             </ul>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <LinkButton href={href} variant="donate" size="lg" iconLeft={<Heart aria-hidden="true" />}>
-                Je soutiens cette action
+                <span className="flex flex-col items-start text-left">
+                  <span>Je soutiens cette action</span>
+                  <span className="mt-0.5 text-[0.8125rem] font-medium italic">« {event.slogan} »</span>
+                </span>
               </LinkButton>
             </div>
             <div className="mt-6">
