@@ -209,9 +209,27 @@ export async function Footer({ newsletter }: FooterProps) {
         )}
 
         <div className="mt-14 flex flex-col gap-4 border-t border-white/15 pt-8 md:flex-row md:items-center md:justify-between">
-          <p className="text-muted-inverse">
-            © <CopyrightYear /> {ORG.name}. {f.line("rights")}
-          </p>
+          <div className="flex flex-col gap-1">
+            <p className="text-muted-inverse">
+              © <CopyrightYear /> {ORG.name}. {f.line("rights")}
+            </p>
+            <p className="text-[0.8125rem] text-muted-inverse">
+              {T.footer.credit}{" "}
+              <a
+                href={whatsappHref(T.footer.developerWhatsapp) ?? undefined}
+                target="_blank"
+                rel="noopener noreferrer"
+                translate="no"
+                className="underline decoration-white/30 underline-offset-4 transition-colors duration-(--duration-fast) hover:text-white hover:decoration-white"
+              >
+                {T.footer.developer}
+                <span className="sr-only">
+                  {" "}
+                  ({T.footer.developerContact}) {T.a11y.newTab}
+                </span>
+              </a>
+            </p>
+          </div>
           <nav aria-label={T.a11y.legalNav}>
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               {LEGAL_NAV.map((item) => (

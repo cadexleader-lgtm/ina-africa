@@ -120,6 +120,11 @@ export const T = {
     socialTitle: "Suivez-nous",
     whatsapp: "WhatsApp",
     rights: "Tous droits réservés.",
+    /** Signature du développeur du site (fixe, hors des textes modifiables dans l'admin). */
+    credit: "Site développé par",
+    developer: "Clarence Hazoume",
+    developerWhatsapp: "+229 01 56 50 13 48",
+    developerContact: "écrire sur WhatsApp",
   },
   actions: {
     readMore: "Lire la suite",
