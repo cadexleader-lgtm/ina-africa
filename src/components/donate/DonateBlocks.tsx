@@ -78,6 +78,7 @@ export function OfflineInstructions({
       <ul className={cn("mt-5 grid gap-4", !compact && "sm:grid-cols-2")}>
         {instructions.map((item, index) => {
           const Icon = METHOD_ICON[item.method];
+          const bank = item.method === "bank_transfer";
           return (
             <li key={`${item.method}-${index}`} className="flex flex-col gap-3 rounded-card border border-line bg-white p-5">
               <div className="flex items-center gap-3">
@@ -98,15 +99,16 @@ export function OfflineInstructions({
                 )}
                 {item.number && (
                   <div className="flex flex-wrap gap-x-2">
-                    <dt className="text-muted">{O.number} :</dt>
-                    <dd className="font-semibold break-all text-ink tabular-nums">{item.number}</dd>
+                    <dt className="text-muted">{bank ? O.iban : O.number} :</dt>
+                    {/* IBAN : coupé seulement entre deux groupes de 4 caractères. */}
+                    <dd className={cn("font-semibold text-ink tabular-nums", bank ? "break-words" : "break-all")}>{item.number}</dd>
                   </div>
                 )}
               </dl>
-              {item.note && <p className="text-small text-muted">{item.note}</p>}
+              {item.note && <p className="text-small whitespace-pre-line text-muted">{item.note}</p>}
               {item.number && (
                 <div>
-                  <CopyValueButton value={item.number} label={item.label} />
+                  <CopyValueButton value={bank ? item.number.replace(/\s+/g, "") : item.number} label={item.label} iban={bank} />
                 </div>
               )}
             </li>

@@ -11,14 +11,18 @@ export function GET() {
     .map((action) => `- ${action.date} : ${action.title}${action.place ? ` (${action.place})` : ""}`)
     .join("\n");
   const areas = AREAS.map((area) => `- [${area.title}](${absoluteUrl(`/domaines/${area.slug}`)})`).join("\n");
-  const mobileMoney = DIRECT_DONATIONS.instructions.map((item) => `${item.label} : ${item.number}`).join(" ; ");
+  const mobileMoney = DIRECT_DONATIONS.instructions
+    .filter((item) => item.method === "mobile_money")
+    .map((item) => `${item.label} : ${item.number}`)
+    .join(" ; ");
+  const bank = DIRECT_DONATIONS.instructions.find((item) => item.method === "bank_transfer");
 
   const body = `# ${IDENTITY.name}
 
 > ${IDENTITY.name} (${IDENTITY.fullName}) est une organisation non gouvernementale (ONG) béninoise, fondée en ${IDENTITY.foundedYear} et basée à Cotonou. Elle agit pour l'éducation, la santé et les droits en santé sexuelle et reproductive, l'autonomisation des femmes et des filles mères, la jeunesse, l'inclusion et le développement local au Bénin.
 
 ## Soutenir l'ONG
-- [Faire un don](${absoluteUrl("/faire-un-don")}) : par Mobile Money (${mobileMoney}) dès ${DIRECT_DONATIONS.minAmount} FCFA.
+- [Faire un don](${absoluteUrl("/faire-un-don")}) : par Mobile Money (${mobileMoney})${bank ? ` ou par virement bancaire (${bank.label})` : ""} dès ${DIRECT_DONATIONS.minAmount} FCFA.
 - [Nos besoins](${absoluteUrl("/nos-besoins")}) : les besoins actuels de l'ONG et leurs objectifs.
 - [Devenir membre](${absoluteUrl("/nous-rejoindre/membre")}), [devenir bénévole](${absoluteUrl("/nous-rejoindre/benevole")}), [devenir partenaire](${absoluteUrl("/nous-rejoindre/partenaire")}).
 

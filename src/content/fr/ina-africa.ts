@@ -702,6 +702,15 @@ export const DIRECT_DONATIONS = {
   instructions: [
     { method: "mobile_money" as const, label: "Moov Money", number: "01 94 34 04 55" },
     { method: "mobile_money" as const, label: "MTN Mobile Money", number: "01 90 00 32 74" },
+    // RIB officiel BANGE BANK Bénin transmis par l'ONG (04/12/2026). IBAN international
+    // à 28 caractères = « BJ66 » + RIB national (le RIB imprimé omet ce préfixe).
+    {
+      method: "bank_transfer" as const,
+      label: "BANGE BANK Bénin",
+      holder: "INA-AFRICA",
+      number: "BJ66 BJ18 4010 0200 0121 2510 0187",
+      note: "RIB : BJ184 01002 000121251001 87\nBIC/SWIFT : CCEIBJBJ\nMotif du virement : « Don » et votre nom.",
+    },
   ],
 };
 

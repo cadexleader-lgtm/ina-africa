@@ -6,10 +6,13 @@ import { Check, Copy } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { DONATE_TEXT } from "@/content/fr/forms";
 
-/** Copie un numéro (Mobile Money, compte) dans le presse-papiers, annoncé aux lecteurs d'écran. */
-export function CopyValueButton({ value, label }: { value: string; label: string }) {
+/** Copie un numéro Mobile Money ou un IBAN dans le presse-papiers, annoncé aux lecteurs d'écran. */
+export function CopyValueButton({ value, label, iban = false }: { value: string; label: string; iban?: boolean }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
-  const O = DONATE_TEXT.offline;
+  const D = DONATE_TEXT.offline;
+  const O = iban
+    ? { copy: D.copyIban, copied: D.copiedIban, copiedAnnounce: D.copiedIbanAnnounce, copyFailed: D.copyIbanFailed }
+    : { copy: D.copy, copied: D.copied, copiedAnnounce: D.copiedAnnounce, copyFailed: D.copyFailed };
 
   async function copy() {
     try {

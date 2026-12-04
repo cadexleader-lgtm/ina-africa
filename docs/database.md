@@ -132,6 +132,8 @@ Dans `supabase/migrations/`, à appliquer dans l'ordre :
 21. `20261120110000_ngo_texts_20_november` — texte du haut de l'accueil, texte « Impact », titre de l'appel aux dons
 22. `20261126100000_page_sections` — table `page_sections` (menu « Pages du site ») — **à coller par l'utilisateur dans le SQL Editor (pas encore appliquée au 26/11/2026)**
 
+Migrations suivantes : voir `supabase/migrations/`. Dernière à coller par l'utilisateur : `20261204100000_bank_transfer_instruction` — virement bancaire BANGE BANK Bénin (IBAN BJ66 + RIB officiel) ajouté aux dons hors ligne.
+
 Règles pour toute nouvelle migration :
 - ne jamais modifier une migration déjà appliquée : en créer une nouvelle ;
 - toute nouvelle table : RLS activée, `revoke all … from anon, authenticated`,
