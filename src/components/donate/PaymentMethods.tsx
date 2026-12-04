@@ -6,7 +6,7 @@ import { CARD_LOGOS, MOBILE_MONEY_LOGOS, type PaymentLogo } from "@/content/paym
 /** Petite vignette, même taille pour tous les logos. */
 function LogoTile({ logo }: { logo: PaymentLogo }) {
   return (
-    <li className="flex h-8 w-12 items-center justify-center overflow-hidden rounded-md border border-line bg-white p-0.5" title={logo.label}>
+    <li className="flex h-8 w-12 items-center justify-center overflow-hidden rounded-field border border-line bg-white p-0.5" title={logo.label}>
       {logo.src ? (
         // eslint-disable-next-line @next/next/no-img-element -- petit logo statique
         <img src={logo.src} alt={logo.label} className="max-h-full max-w-full object-contain" loading="lazy" decoding="async" />
@@ -37,7 +37,7 @@ export function PaymentMethods({ bankTransfer = false }: { bankTransfer?: boolea
           <li>
             <a
               href="#dons-hors-ligne"
-              className="flex h-8 items-center gap-1.5 rounded-md border border-line bg-white px-2.5 text-small font-semibold text-brand hover:border-line-strong"
+              className="flex h-8 items-center gap-1.5 rounded-field border border-line bg-white px-2.5 text-small font-semibold text-brand hover:border-line-strong"
             >
               <Landmark aria-hidden="true" className="size-4" />
               {O.methodBank}

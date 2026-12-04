@@ -366,6 +366,10 @@ export const DONATE_TEXT = {
     copiedIban: "IBAN copié",
     copiedIbanAnnounce: "IBAN copié dans le presse-papiers",
     copyIbanFailed: "Impossible de copier l'IBAN",
+    copyShort: "Copier",
+    copiedShort: "Copié",
+    copiedGeneric: "Copié dans le presse-papiers",
+    copyGenericFailed: "Impossible de copier",
     afterTitle: "Après votre don",
     afterText:
       "Vous pouvez nous écrire en indiquant la date, le montant et la référence de l'opération : cela nous aide à enregistrer votre don.",

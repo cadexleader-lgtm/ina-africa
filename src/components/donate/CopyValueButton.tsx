@@ -6,13 +6,31 @@ import { Check, Copy } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { DONATE_TEXT } from "@/content/fr/forms";
 
-/** Copie un numéro Mobile Money ou un IBAN dans le presse-papiers, annoncé aux lecteurs d'écran. */
-export function CopyValueButton({ value, label, iban = false }: { value: string; label: string; iban?: boolean }) {
+type CopiedField = "number" | "iban" | "code";
+
+/**
+ * Copie un numéro Mobile Money, un IBAN ou un code bancaire dans le
+ * presse-papiers, annoncé aux lecteurs d'écran. `compact` : libellé visible
+ * court (« Copier »), l'intitulé complet reste dans aria-label.
+ */
+export function CopyValueButton({
+  value,
+  label,
+  field = "number",
+  compact = false,
+}: {
+  value: string;
+  label: string;
+  field?: CopiedField;
+  compact?: boolean;
+}) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   const D = DONATE_TEXT.offline;
-  const O = iban
-    ? { copy: D.copyIban, copied: D.copiedIban, copiedAnnounce: D.copiedIbanAnnounce, copyFailed: D.copyIbanFailed }
-    : { copy: D.copy, copied: D.copied, copiedAnnounce: D.copiedAnnounce, copyFailed: D.copyFailed };
+  const O = {
+    number: { copy: D.copy, copied: D.copied, announce: D.copiedAnnounce, failed: D.copyFailed },
+    iban: { copy: D.copyIban, copied: D.copiedIban, announce: D.copiedIbanAnnounce, failed: D.copyIbanFailed },
+    code: { copy: D.copyShort, copied: D.copiedShort, announce: D.copiedGeneric, failed: D.copyGenericFailed },
+  }[field];
 
   async function copy() {
     try {
@@ -24,6 +42,7 @@ export function CopyValueButton({ value, label, iban = false }: { value: string;
     window.setTimeout(() => setState("idle"), 2500);
   }
 
+  const copied = state === "copied";
   return (
     <>
       <Button
@@ -31,12 +50,13 @@ export function CopyValueButton({ value, label, iban = false }: { value: string;
         size="sm"
         onClick={copy}
         aria-label={`${O.copy} : ${label}`}
-        iconLeft={state === "copied" ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+        iconLeft={copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+        className="shrink-0"
       >
-        {state === "copied" ? O.copied : O.copy}
+        {compact ? (copied ? D.copiedShort : D.copyShort) : copied ? O.copied : O.copy}
       </Button>
       <span role="status" className="sr-only">
-        {state === "copied" ? O.copiedAnnounce : state === "failed" ? O.copyFailed : ""}
+        {copied ? O.announce : state === "failed" ? O.failed : ""}
       </span>
     </>
   );

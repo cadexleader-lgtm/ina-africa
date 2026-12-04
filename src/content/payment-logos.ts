@@ -20,6 +20,13 @@ export const MOBILE_MONEY_LOGOS: PaymentLogo[] = [
   { key: "free", label: "Free", src: null },
 ];
 
+/** Logo de l'opérateur d'après l'intitulé saisi dans l'administration (« MTN Mobile Money », « Moov Money »…). */
+export function mobileMoneyLogo(label: string): PaymentLogo | null {
+  const text = label.toLowerCase();
+  if (/t-?money/.test(text)) return MOBILE_MONEY_LOGOS.find((logo) => logo.key === "togocel") ?? null;
+  return MOBILE_MONEY_LOGOS.find((logo) => logo.src && new RegExp(`\\b${logo.key}\\b`).test(text)) ?? null;
+}
+
 export const CARD_LOGOS: PaymentLogo[] = [
   { key: "visa", label: "Visa", src: "/images/paiement/visa.svg" },
   { key: "mastercard", label: "Mastercard", src: "/images/paiement/mastercard.svg" },
