@@ -452,3 +452,13 @@ body {
     opacity: 0;
   }
 }
+
+/* Bandeau des partenaires : défilement continu (la piste contient deux fois la même suite). */
+@keyframes partners-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
