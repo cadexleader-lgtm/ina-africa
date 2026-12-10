@@ -276,7 +276,9 @@ const OFFICIAL_TEAM: TeamMember[] = TEAM.map((member, index) => ({
 
 export async function listTeamMembers(): Promise<TeamMember[]> {
   "use cache";
-  cacheLife("hours");
+  // Relue chaque minute : une modification faite directement dans la base (SQL) apparaît vite,
+  // même sans updateTag ni redéploiement.
+  cacheLife("minutes");
   cacheTag(TAGS.team);
 
   const db = getReader();
@@ -385,7 +387,9 @@ const GALLERY_ALL_LIMIT = 500;
 /** Toutes les photos et vidéos publiées, dans l'ordre de l'administration. */
 export async function listAllGalleryItems(): Promise<GalleryItem[]> {
   "use cache";
-  cacheLife("hours");
+  // Relue chaque minute : une modification faite directement dans la base (SQL) apparaît vite,
+  // même sans updateTag ni redéploiement.
+  cacheLife("minutes");
   cacheTag(TAGS.gallery);
 
   const db = getReader();
