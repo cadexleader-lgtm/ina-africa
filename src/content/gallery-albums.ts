@@ -11,7 +11,10 @@ export const GALLERY_CATEGORIES = [
   { slug: "distributions", label: "Distributions et dons" },
   { slug: "journees", label: "Journées et célébrations" },
   { slug: "vie-de-l-ong", label: "Vie de l'ONG" },
+  // Photos publiées dans l'administration, rangées par src/lib/gallery-classify.ts.
+  { slug: "equipe", label: "L'équipe" },
   { slug: "affiches", label: "Affiches et messages" },
+  { slug: "autres", label: "Autres photos" },
 ] as const;
 
 export type GalleryCategory = (typeof GALLERY_CATEGORIES)[number]["slug"];
@@ -19,10 +22,13 @@ export type GalleryCategory = (typeof GALLERY_CATEGORIES)[number]["slug"];
 /** Les affiches forment leur propre catégorie ; les albums photo vont dans les autres. */
 export const POSTERS_CATEGORY = "affiches" satisfies GalleryCategory;
 
+/** Catégories remplies par les photos de l'administration (nombre connu seulement à la lecture). */
+export const ADMIN_PHOTO_CATEGORIES = ["equipe", "autres"] as const satisfies readonly GalleryCategory[];
+
 export type GalleryAlbum = {
   id: string;
   title: string;
-  category: Exclude<GalleryCategory, typeof POSTERS_CATEGORY>;
+  category: Exclude<GalleryCategory, typeof POSTERS_CATEGORY | (typeof ADMIN_PHOTO_CATEGORIES)[number]>;
   photos: ImageRef[];
 };
 
@@ -55,8 +61,9 @@ export function parseGalleryCategory(value: string | string[] | undefined): Gall
   return GALLERY_CATEGORIES.find((category) => category.slug === raw)?.slug ?? null;
 }
 
-/** Nombre de photos (ou d'affiches) d'une catégorie. */
+/** Nombre de photos (ou d'affiches) d'une catégorie, hors photos de l'administration. */
 export function galleryCategoryCount(category: GalleryCategory): number {
   if (category === POSTERS_CATEGORY) return POSTERS.length;
+  if ((ADMIN_PHOTO_CATEGORIES as readonly string[]).includes(category)) return 0;
   return GALLERY_ALBUMS.filter((album) => album.category === category).reduce((total, album) => total + album.photos.length, 0);
 }

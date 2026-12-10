@@ -1,32 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SearchX } from "lucide-react";
 
-import { LinkButton } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { Pagination } from "@/components/ui/Pagination";
 import { Section } from "@/components/ui/Section";
 import { MediaGallery } from "@/components/pages/gallery/MediaGallery";
 import {
   GALLERY_ALBUMS,
   GALLERY_CATEGORIES,
   GALLERY_CATEGORY_LABELS,
+  ADMIN_PHOTO_CATEGORIES,
   galleryCategoryCount,
   parseGalleryCategory,
   POSTERS_CATEGORY,
   type GalleryCategory,
 } from "@/content/gallery-albums";
 import { cn } from "@/lib/cn";
+import { classifyGalleryItems, teamPhotoCount, type ClassifiedGallery } from "@/lib/gallery-classify";
+import { OtherPhotos, TeamPhotos } from "@/components/pages/gallery/TeamPhotos";
 import { PageCallToAction } from "@/components/pages/PageCallToAction";
 import { Paragraphs } from "@/components/pages/Paragraphs";
 import { getPageContent } from "@/server/data/page-sections";
 import { GALLERY_PAGE } from "@/content/page-sections/galerie";
 import { PageHeader } from "@/components/pages/PageHeader";
-import { parsePage } from "@/components/pages/page-helpers";
 import { PAGES } from "@/content/fr/pages";
 import { ORG } from "@/content/fr/site";
-import { listGalleryItems } from "@/server/data/site";
+import { listAllGalleryItems, listTeamMembers } from "@/server/data/site";
 import { POSTERS, posterPath } from "@/content/posters";
 import { formatDate } from "@/lib/format";
 
@@ -53,14 +51,17 @@ export const metadata: Metadata = {
 export const instant = false;
 
 /**
- * Galerie : photos et vidéos publiées, visionneuse accessible, pagination (?page=),
- * classement par catégorie (?categorie=, voir src/content/gallery-albums.ts).
+ * Galerie : photos et vidéos, visionneuse accessible, classement par catégorie
+ * (?categorie=, voir src/content/gallery-albums.ts). Les photos publiées dans
+ * l'administration sont rangées par src/lib/gallery-classify.ts : portraits de
+ * l'équipe par instance et par poste, le reste dans « Autres photos ».
  */
 export default async function GalleryPage({ searchParams }: PageProps<"/galerie">) {
-  const [params, content] = await Promise.all([searchParams, getPageContent(GALLERY_PAGE)]);
-  const page = parsePage(params.page);
+  const [params, content, items, team] = await Promise.all([searchParams, getPageContent(GALLERY_PAGE), listAllGalleryItems(), listTeamMembers()]);
   const category = parseGalleryCategory(params.categorie);
+  const gallery = classifyGalleryItems(items, team);
   const header = content.section("en-tete");
+  const show = (slug: GalleryCategory) => category === null || category === slug;
   return (
     <>
       <PageHeader
@@ -72,59 +73,38 @@ export default async function GalleryPage({ searchParams }: PageProps<"/galerie"
         intro={<Paragraphs items={header.paragraphs("intro")} />}
       />
       <Section spacing="compact">
-        <Container className="flex flex-col gap-10">
-          <GalleryCategories active={category} />
-          {/* Photos publiées dans l'admin (sans catégorie) : seulement dans « Tout ». */}
-          {category === null && <GalleryResults page={page} />}
+        <Container>
+          <GalleryCategories active={category} gallery={gallery} />
         </Container>
       </Section>
-      {category !== POSTERS_CATEGORY && <NgoAlbums category={category} />}
-      {(category === null || category === POSTERS_CATEGORY) && <NgoPosters />}
+      {category !== POSTERS_CATEGORY && !isAdminCategory(category) && <NgoAlbums category={category} />}
+      {show("equipe") && <TeamPhotos gallery={gallery} />}
+      {show(POSTERS_CATEGORY) && <NgoPosters />}
+      {show("autres") && <OtherPhotos items={gallery.others} />}
       <PageCallToAction id="galerie-soutenir" explore="projects" flushTop />
     </>
   );
 }
 
-async function GalleryResults({ page }: { page: number }) {
-  const result = await listGalleryItems(page);
+function isAdminCategory(category: GalleryCategory | null): boolean {
+  return category !== null && (ADMIN_PHOTO_CATEGORIES as readonly string[]).includes(category);
+}
 
-  if (page > 1 && result.items.length === 0) {
-    return (
-      <EmptyState
-        icon={SearchX}
-        headingLevel="h2"
-        title={T.pageMissingTitle}
-        description={T.pageMissingText}
-        action={
-          <LinkButton href="/galerie" variant="secondary">
-            {T.pageMissingLink}
-          </LinkButton>
-        }
-      />
-    );
-  }
-
-  // Rien de publié dans l'admin : les albums de l'ONG ci-dessous suffisent.
-  if (result.items.length === 0) return null;
-
-  return (
-    <section aria-labelledby="galerie-elements" className="flex flex-col gap-8">
-      <h2 id="galerie-elements" className="border-b border-line pb-5 text-h4">
-        {T.count(result.total)}
-      </h2>
-      <MediaGallery items={result.items} />
-      <Pagination page={result.page} pageCount={result.pageCount} basePath="/galerie" label={T.pagination} className="mt-4" />
-    </section>
-  );
+/** Nombre de photos d'une catégorie (albums et affiches dans le code, photos de l'administration lues en base). */
+function categoryCount(slug: GalleryCategory, gallery: ClassifiedGallery): number {
+  if (slug === "equipe") return teamPhotoCount(gallery);
+  if (slug === "autres") return gallery.others.length;
+  return galleryCategoryCount(slug);
 }
 
 const CHIP =
   "inline-flex min-h-10 items-center gap-2 rounded-full border px-4 py-1.5 text-small font-semibold transition-colors duration-(--duration-fast)";
 
 /** Barre des catégories : liens simples (marche sans JavaScript), la page reste à sa place. */
-function GalleryCategories({ active }: { active: GalleryCategory | null }) {
-  const total = GALLERY_CATEGORIES.reduce((sum, category) => sum + galleryCategoryCount(category.slug), 0);
-  const items = [{ slug: null, label: "Tout", count: total }, ...GALLERY_CATEGORIES.map((c) => ({ ...c, count: galleryCategoryCount(c.slug) }))];
+function GalleryCategories({ active, gallery }: { active: GalleryCategory | null; gallery: ClassifiedGallery }) {
+  const categories = GALLERY_CATEGORIES.map((c) => ({ ...c, count: categoryCount(c.slug, gallery) })).filter((c) => c.count > 0);
+  const total = categories.reduce((sum, category) => sum + category.count, 0);
+  const items = [{ slug: null, label: "Tout", count: total }, ...categories];
   return (
     <nav aria-labelledby="galerie-categories" className="flex flex-col gap-3">
       <h2 id="galerie-categories" className="text-small font-semibold text-muted">

@@ -18,6 +18,8 @@ type MediaGalleryProps = {
   items: GalleryItem[];
   /** Afficher la légende et la date sous chaque vignette (défaut : oui). */
   showCaptions?: boolean;
+  /** Portraits : vignettes verticales cadrées sur le visage, légende « Nom » (gras) puis « Poste ». */
+  portraits?: boolean;
   className?: string;
 };
 
@@ -27,7 +29,7 @@ type MediaGalleryProps = {
  * vidéo) : rien n'est perdu. Avec JavaScript, le clic ouvre la visionneuse
  * (le clic molette / Ctrl+clic garde le comportement normal du lien).
  */
-export function MediaGallery({ items, showCaptions = true, className }: MediaGalleryProps) {
+export function MediaGallery({ items, showCaptions = true, portraits = false, className }: MediaGalleryProps) {
   const [index, setIndex] = useState<number | null>(null);
   const opener = useRef<HTMLElement | null>(null);
 
@@ -55,10 +57,11 @@ export function MediaGallery({ items, showCaptions = true, className }: MediaGal
       <ul className={cn("grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4", className)}>
         {items.map((item, itemIndex) => (
           <li key={item.id} className="flex flex-col">
-            <GalleryTile item={item} onOpen={(event) => open(event, itemIndex)} />
+            <GalleryTile item={item} portrait={portraits} onOpen={(event) => open(event, itemIndex)} />
             {showCaptions && (item.caption || item.takenOn) && (
               <div className="mt-2.5 px-0.5">
-                {item.caption && <p className="line-clamp-2 text-small text-ink">{item.caption}</p>}
+                {item.caption &&
+                  (portraits ? <PersonCaption text={item.caption} /> : <p className="line-clamp-2 text-small text-ink">{item.caption}</p>)}
                 {formatDate(item.takenOn) && (
                   <p className="mt-0.5 text-small text-muted">
                     <time dateTime={isoDate(item.takenOn)}>{formatDate(item.takenOn)}</time>
@@ -74,18 +77,39 @@ export function MediaGallery({ items, showCaptions = true, className }: MediaGal
   );
 }
 
+/** Légende d'un portrait : 1re ligne = nom (gras), le reste = poste. */
+function PersonCaption({ text }: { text: string }) {
+  const [name, ...rest] = text.split("\n");
+  return (
+    <>
+      <p className="text-small font-semibold break-words text-brand">{name}</p>
+      {rest.length > 0 && <p className="mt-0.5 text-small text-muted">{rest.join(" ")}</p>}
+    </>
+  );
+}
+
 const TILE =
-  "group relative block aspect-[4/3] overflow-hidden rounded-card bg-brand-50 " +
+  "group relative block overflow-hidden rounded-card bg-brand-50 " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus-ring-color)";
 
-function GalleryTile({ item, onOpen }: { item: GalleryItem; onOpen: (event: MouseEvent<HTMLAnchorElement>) => void }) {
+function GalleryTile({
+  item,
+  portrait = false,
+  onOpen,
+}: {
+  item: GalleryItem;
+  portrait?: boolean;
+  onOpen: (event: MouseEvent<HTMLAnchorElement>) => void;
+}) {
+  const tile = cn(TILE, portrait ? "aspect-[4/5]" : "aspect-[4/3]");
   if (item.type === "photo") {
     return (
-      <a href={mediaUrl(item.image.path)} onClick={onOpen} className={TILE}>
+      <a href={mediaUrl(item.image.path)} onClick={onOpen} className={tile}>
         <span className="sr-only">{T.openPhoto} : </span>
         <ResponsiveImage
           image={item.image}
           fill
+          focus={portrait ? "50% 25%" : undefined}
           sizes="(min-width: 1280px) 285px, (min-width: 1024px) 23vw, (min-width: 768px) 31vw, 47vw"
           imgClassName={CARD_IMAGE}
         />
@@ -100,7 +124,7 @@ function GalleryTile({ item, onOpen }: { item: GalleryItem; onOpen: (event: Mous
   }
 
   return (
-    <a href={item.url} onClick={onOpen} rel="noopener noreferrer" className={TILE}>
+    <a href={item.url} onClick={onOpen} rel="noopener noreferrer" className={tile}>
       <span className="sr-only">
         {T.openVideo}
         {item.caption ? ` : ${item.caption}` : ""}

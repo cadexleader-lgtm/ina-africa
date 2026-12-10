@@ -7,7 +7,6 @@ import type {
   ImageRef,
   GalleryItem,
   OfflineDonationInstruction,
-  Paginated,
   Partner,
   SiteSettings,
   TeamMember,
@@ -15,7 +14,7 @@ import type {
 import { DEFAULT_TEAM_GROUP, isTeamGroup } from "@/lib/team";
 import { richTextDocSchema, type RichTextDoc } from "@/lib/validation/rich-text";
 import { APPROACH, AREAS, CONTACTS, DIRECT_DONATIONS, EXPERIENCE, HERO, HISTORY, MISSIONS, OBJECTIVES, PARTNERS, TEAM, VISION } from "@/content/fr/ina-africa";
-import { emptyPage, getReader, logReadError, pageRange, paginated, toImage } from "@/server/data/reader";
+import { getReader, logReadError, toImage } from "@/server/data/reader";
 import { TAGS } from "@/server/data/tags";
 
 // ---------------------------------------------------------------------------
@@ -380,26 +379,27 @@ export function toGalleryItem(row: GalleryRow): GalleryItem | null {
   return null;
 }
 
-export const GALLERY_PAGE_SIZE = 24;
+/** Plafond de lecture de toute la galerie (classée ensuite par catégorie, sans pagination). */
+const GALLERY_ALL_LIMIT = 500;
 
-export async function listGalleryItems(page = 1): Promise<Paginated<GalleryItem>> {
+/** Toutes les photos et vidéos publiées, dans l'ordre de l'administration. */
+export async function listAllGalleryItems(): Promise<GalleryItem[]> {
   "use cache";
   cacheLife("hours");
   cacheTag(TAGS.gallery);
 
   const db = getReader();
-  if (!db) return emptyPage(GALLERY_PAGE_SIZE);
-  const range = pageRange(page, GALLERY_PAGE_SIZE);
-  const { data, error, count } = await db
+  if (!db) return [];
+  const { data, error } = await db
     .from("gallery_items")
-    .select(GALLERY_COLUMNS, { count: "exact" })
+    .select(GALLERY_COLUMNS)
     .order("display_order")
     .order("taken_on", { ascending: false, nullsFirst: false })
-    .range(range.from, range.to);
+    .limit(GALLERY_ALL_LIMIT);
   if (error) {
     logReadError("gallery_items", error);
-    return emptyPage(GALLERY_PAGE_SIZE);
+    return [];
   }
-  const items = (data as GalleryRow[]).map(toGalleryItem).filter((item): item is GalleryItem => item !== null);
-  return paginated(items, count ?? items.length, range.page, GALLERY_PAGE_SIZE);
+  return (data as GalleryRow[]).map(toGalleryItem).filter((item): item is GalleryItem => item !== null);
 }
+

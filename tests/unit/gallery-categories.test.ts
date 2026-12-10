@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  ADMIN_PHOTO_CATEGORIES,
   GALLERY_ALBUMS,
   GALLERY_CATEGORIES,
   galleryCategoryCount,
@@ -18,9 +19,11 @@ describe("catégories de la galerie", () => {
     }
   });
 
-  it("aucune catégorie vide ; les compteurs couvrent toutes les photos et affiches", () => {
-    for (const category of GALLERY_CATEGORIES) expect(galleryCategoryCount(category.slug)).toBeGreaterThan(0);
-    const total = GALLERY_CATEGORIES.reduce((sum, category) => sum + galleryCategoryCount(category.slug), 0);
+  it("aucune catégorie du code vide ; les compteurs couvrent toutes les photos et affiches", () => {
+    const fromCode = GALLERY_CATEGORIES.filter((category) => !(ADMIN_PHOTO_CATEGORIES as readonly string[]).includes(category.slug));
+    for (const category of fromCode) expect(galleryCategoryCount(category.slug)).toBeGreaterThan(0);
+    for (const slug of ADMIN_PHOTO_CATEGORIES) expect(galleryCategoryCount(slug)).toBe(0);
+    const total = fromCode.reduce((sum, category) => sum + galleryCategoryCount(category.slug), 0);
     const photos = GALLERY_ALBUMS.reduce((sum, album) => sum + album.photos.length, 0);
     expect(total).toBe(photos + POSTERS.length);
   });

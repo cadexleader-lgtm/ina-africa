@@ -160,7 +160,7 @@ export function MediaViewer({ items, index, onChange, onClose }: MediaViewerProp
               </button>
             )}
             <div className="min-w-0 flex-1 text-center">
-              {item.caption && <p className="mx-auto max-w-measure text-body text-white">{item.caption}</p>}
+              {item.caption && <p className="mx-auto max-w-measure text-body whitespace-pre-line text-white">{item.caption}</p>}
               {date && (
                 <p className="mt-1 text-small text-muted-inverse">
                   <time dateTime={isoDate(item.takenOn)}>{date}</time>
