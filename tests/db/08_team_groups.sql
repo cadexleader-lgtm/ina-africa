@@ -1,7 +1,18 @@
 -- Équipe, coordonnées, dons directs et partenaires transmis par l'ONG.
 begin;
 
-select tests.ok((select count(*) = 17 from public.team_members where is_active), '17 membres de l''équipe sont publiés');
+select tests.ok((select count(*) = 7 from public.team_members where is_active), '7 membres de l''équipe sont publiés (réorganisation du 10/12/2026)');
+select tests.ok((select count(*) = 18 from public.team_members), 'Les autres membres sont masqués, pas supprimés');
+select tests.ok((select string_agg(full_name, ' | ' order by display_order) from public.team_members where is_active)
+  = 'DJOSSOU Wilfried | AGBAHOUNDO Wilfrid | KOUASSI Mewemahuwon Chantal | AKAKPOVI Bertille Lucresse Amélévi | CHETAN Biwegnon Raoul | ALINDIN Donan Jaelle | HOUNDO Koffi Zacharie',
+  'Ordre d''affichage des 7 membres');
+select tests.ok((select position = 'Président fondateur' and team_group = 'conseil_administration' from public.team_members where full_name = 'DJOSSOU Wilfried'),
+  'DJOSSOU Wilfried, président fondateur');
+select tests.ok((select position = 'Secrétaire général' and is_active from public.team_members where full_name = 'AGBAHOUNDO Wilfrid'),
+  'AGBAHOUNDO Wilfrid, secrétaire général');
+select tests.ok((select count(*) = 2 from public.team_members where is_active and team_group = 'conseil_surveillance'), '2 membres affichés au conseil de surveillance');
+select tests.ok((select count(*) = 0 from public.team_members where is_active and team_group in ('adjoints', 'conseillers')),
+  'Adjoints et conseillers masqués');
 select tests.ok((select count(*) = 3 from public.team_members where team_group = 'conseil_surveillance'), '3 membres au conseil de surveillance');
 select tests.ok((select team_group = 'conseil_communication' from public.team_members where full_name = 'HOUNDO Koffi Zacharie'),
   'HOUNDO Koffi Zacharie est au conseil de communication');
@@ -26,7 +37,7 @@ select tests.ok((select count(*) = 7 from public.partners where is_active), '7 p
 
 set local role anon;
 select tests.logout();
-select tests.ok((select count(*) = 17 from public.team_members), 'Les visiteurs voient les 17 membres publiés');
+select tests.ok((select count(*) = 7 from public.team_members), 'Les visiteurs voient les 7 membres publiés, pas les membres masqués');
 select tests.ok((select count(*) = 7 from public.partners), 'Les visiteurs voient les 7 partenaires');
 reset role;
 

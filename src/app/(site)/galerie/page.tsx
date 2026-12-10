@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SearchX } from "lucide-react";
 
 import { LinkButton } from "@/components/ui/Button";
@@ -7,8 +8,16 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { Pagination } from "@/components/ui/Pagination";
 import { Section } from "@/components/ui/Section";
 import { MediaGallery } from "@/components/pages/gallery/MediaGallery";
-import { CLOTHING_KITS_2026_PHOTOS, LAUNCH_2023_PHOTOS, SCHOOL_KITS_2025_PHOTOS, WOMEN_DAY_2026_PHOTOS } from "@/content/action-photos";
-import type { ImageRef } from "@/lib/types/content";
+import {
+  GALLERY_ALBUMS,
+  GALLERY_CATEGORIES,
+  GALLERY_CATEGORY_LABELS,
+  galleryCategoryCount,
+  parseGalleryCategory,
+  POSTERS_CATEGORY,
+  type GalleryCategory,
+} from "@/content/gallery-albums";
+import { cn } from "@/lib/cn";
 import { PageCallToAction } from "@/components/pages/PageCallToAction";
 import { Paragraphs } from "@/components/pages/Paragraphs";
 import { getPageContent } from "@/server/data/page-sections";
@@ -43,9 +52,14 @@ export const metadata: Metadata = {
  */
 export const instant = false;
 
-/** Galerie : photos et vidéos publiées, visionneuse accessible, pagination (?page=). */
+/**
+ * Galerie : photos et vidéos publiées, visionneuse accessible, pagination (?page=),
+ * classement par catégorie (?categorie=, voir src/content/gallery-albums.ts).
+ */
 export default async function GalleryPage({ searchParams }: PageProps<"/galerie">) {
-  const [page, content] = await Promise.all([searchParams.then((params) => parsePage(params.page)), getPageContent(GALLERY_PAGE)]);
+  const [params, content] = await Promise.all([searchParams, getPageContent(GALLERY_PAGE)]);
+  const page = parsePage(params.page);
+  const category = parseGalleryCategory(params.categorie);
   const header = content.section("en-tete");
   return (
     <>
@@ -58,12 +72,14 @@ export default async function GalleryPage({ searchParams }: PageProps<"/galerie"
         intro={<Paragraphs items={header.paragraphs("intro")} />}
       />
       <Section spacing="compact">
-        <Container>
-          <GalleryResults page={page} />
+        <Container className="flex flex-col gap-10">
+          <GalleryCategories active={category} />
+          {/* Photos publiées dans l'admin (sans catégorie) : seulement dans « Tout ». */}
+          {category === null && <GalleryResults page={page} />}
         </Container>
       </Section>
-      <NgoAlbums />
-      <NgoPosters />
+      {category !== POSTERS_CATEGORY && <NgoAlbums category={category} />}
+      {(category === null || category === POSTERS_CATEGORY) && <NgoPosters />}
       <PageCallToAction id="galerie-soutenir" explore="projects" flushTop />
     </>
   );
@@ -102,13 +118,42 @@ async function GalleryResults({ page }: { page: number }) {
   );
 }
 
-/** Albums des vraies photos de l'ONG (src/content/action-photos.ts), toujours affichés. */
-const ALBUMS: { id: string; title: string; photos: ImageRef[] }[] = [
-  { id: "kits-vestimentaires-2026", title: "Distribution de kits vestimentaires à Tanmey (21 mars 2026)", photos: CLOTHING_KITS_2026_PHOTOS },
-  { id: "journee-femme-2026", title: "Journée internationale de la femme (8 mars 2026)", photos: WOMEN_DAY_2026_PHOTOS },
-  { id: "kits-scolaires-2025", title: "Distribution de kits scolaires dans trois écoles (26 septembre 2025)", photos: SCHOOL_KITS_2025_PHOTOS },
-  { id: "lancement-2023", title: "Lancement officiel des activités de l'ONG (26 août 2023)", photos: LAUNCH_2023_PHOTOS },
-];
+const CHIP =
+  "inline-flex min-h-10 items-center gap-2 rounded-full border px-4 py-1.5 text-small font-semibold transition-colors duration-(--duration-fast)";
+
+/** Barre des catégories : liens simples (marche sans JavaScript), la page reste à sa place. */
+function GalleryCategories({ active }: { active: GalleryCategory | null }) {
+  const total = GALLERY_CATEGORIES.reduce((sum, category) => sum + galleryCategoryCount(category.slug), 0);
+  const items = [{ slug: null, label: "Tout", count: total }, ...GALLERY_CATEGORIES.map((c) => ({ ...c, count: galleryCategoryCount(c.slug) }))];
+  return (
+    <nav aria-labelledby="galerie-categories" className="flex flex-col gap-3">
+      <h2 id="galerie-categories" className="text-small font-semibold text-muted">
+        Catégories
+      </h2>
+      <ul className="flex flex-wrap gap-2">
+        {items.map((item) => {
+          const current = item.slug === active;
+          return (
+            <li key={item.slug ?? "tout"}>
+              <Link
+                href={item.slug ? `/galerie?categorie=${item.slug}` : "/galerie"}
+                scroll={false}
+                aria-current={current ? "page" : undefined}
+                className={cn(
+                  CHIP,
+                  current ? "border-brand bg-brand text-white" : "border-line bg-white text-brand hover:border-brand hover:bg-brand-50",
+                )}
+              >
+                {item.label}
+                <span className={cn("tabular-nums", current ? "text-muted-inverse" : "text-muted")}>{item.count}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
 
 /** Affiches et messages de l'ONG, montrés en entier (sans recadrage) ; un clic ouvre l'affiche en grand. */
 function NgoPosters() {
@@ -145,20 +190,33 @@ function NgoPosters() {
   );
 }
 
-function NgoAlbums() {
+function NgoAlbums({ category }: { category: GalleryCategory | null }) {
+  const albums = category === null ? GALLERY_ALBUMS : GALLERY_ALBUMS.filter((album) => album.category === category);
+  if (albums.length === 0) return null;
   return (
     <Section tone="ivory" labelledBy="galerie-albums">
       <Container>
         <h2 id="galerie-albums" className="text-h2">
-          Nos actions en images
+          {category === null ? "Nos actions en images" : GALLERY_CATEGORY_LABELS[category]}
         </h2>
         <p className="mt-3 max-w-measure text-lead text-muted">Les photos prises par INA-AFRICA lors de ses actions sur le terrain.</p>
         <div className="mt-10 flex flex-col gap-14">
-          {ALBUMS.map((album) => (
+          {albums.map((album) => (
             <section key={album.id} aria-labelledby={`album-${album.id}`} className="flex flex-col gap-5">
-              <h3 id={`album-${album.id}`} className="border-b border-line pb-3 text-h3">
-                {album.title} <span className="text-body font-normal text-muted">· {album.photos.length} photos</span>
-              </h3>
+              <div className="flex flex-col items-start gap-3 border-b border-line pb-3">
+                {category === null && (
+                  <Link
+                    href={`/galerie?categorie=${album.category}`}
+                    scroll={false}
+                    className="inline-flex items-center rounded-full bg-brand-50 px-3 py-1 text-small font-semibold text-brand hover:bg-brand hover:text-white"
+                  >
+                    {GALLERY_CATEGORY_LABELS[album.category]}
+                  </Link>
+                )}
+                <h3 id={`album-${album.id}`} className="text-h3">
+                  {album.title} <span className="text-body font-normal text-muted">· {album.photos.length} photos</span>
+                </h3>
+              </div>
               <MediaGallery
                 items={album.photos.map((photo, index) => ({
                   id: `${album.id}-${index}`,

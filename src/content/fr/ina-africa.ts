@@ -358,8 +358,9 @@ export const AREAS: OfficialArea[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// Instances de l'ONG (composition transmise le 06/11/2026)
-// Mêmes données que la migration 20261106110000_team_groups.
+// Instances de l'ONG (réorganisation transmise le 10/12/2026 : 7 membres affichés,
+// les autres masqués mais toujours membres de l'ONG).
+// Mêmes données que la migration 20261210100000_team_reorganization.
 // ---------------------------------------------------------------------------
 
 export type OfficialTeamMember = {
@@ -372,26 +373,14 @@ export type OfficialTeamMember = {
 export const TEAM: OfficialTeamMember[] = [
   {
     fullName: "DJOSSOU Wilfried",
-    position: "Président",
+    position: "Président fondateur",
     bio: "Premier responsable de l'ONG. Préside l'Assemblée générale et le Conseil d'administration, dirige l'ONG et répond devant toutes les institutions de l'État.",
     group: "conseil_administration",
   },
   {
-    fullName: "DJOSSOU Milka Ruth Fifamè",
-    position: "Vice-présidente",
-    bio: "Assiste le président dans l'exercice de ses fonctions et le supplée en cas d'empêchement.",
-    group: "conseil_administration",
-  },
-  {
-    fullName: "TOFFA Clotilde Kinvemi",
-    position: "Secrétaire générale",
+    fullName: "AGBAHOUNDO Wilfrid",
+    position: "Secrétaire général",
     bio: "Assure le secrétariat de l'Assemblée générale et du conseil d'administration (convocations, procès-verbaux, rapports). Gère le courrier, archive la mémoire de l'ONG et met en œuvre son plan de communication.",
-    group: "conseil_administration",
-  },
-  {
-    fullName: "DJOSSOU Odilon Serge",
-    position: "Secrétaire général adjoint",
-    bio: "Assiste la secrétaire générale dans ses actions.",
     group: "conseil_administration",
   },
   {
@@ -401,27 +390,10 @@ export const TEAM: OfficialTeamMember[] = [
     group: "conseil_administration",
   },
   {
-    fullName: "NICOUE Ginette Sylvana",
-    position: "Trésorière générale adjointe",
-    bio: "Assiste la trésorière générale dans ses actions et missions, et la remplace en cas d'empêchement.",
-    group: "conseil_administration",
-  },
-  {
     fullName: "AKAKPOVI Bertille Lucresse Amélévi",
-    position: "Chargée des affaires féminines",
-    bio: "Conçoit, coordonne et met en œuvre des projets et activités au profit des femmes.",
-    group: "conseil_administration",
-  },
-  {
-    fullName: "KOUASSI Coffi Boris",
-    position: "Chargé des affaires juvéniles",
-    bio: "Conçoit, coordonne et met en œuvre des projets et activités au profit de la jeunesse.",
-    group: "conseil_administration",
-  },
-  {
-    fullName: "ABIOLA Christelle Gloria",
-    position: "Chargée des affaires culturelles",
-    bio: "Conçoit, met en œuvre et coordonne des projets et activités en faveur de la culture.",
+    position: "Responsable de la promotion humaine et du développement socioculturel",
+    // Mission rédigée d'après l'intitulé du poste : À FAIRE VALIDER par l'ONG.
+    bio: "Conçoit, coordonne et met en œuvre les projets et activités de promotion humaine et de développement socioculturel de l'ONG.",
     group: "conseil_administration",
   },
   {
@@ -432,46 +404,15 @@ export const TEAM: OfficialTeamMember[] = [
   },
   {
     fullName: "ALINDIN Donan Jaelle",
-    position: "Secrétaire du conseil de surveillance",
+    position: "Secrétaire générale du conseil de surveillance",
     bio: "Garante de la bonne organisation administrative et de la traçabilité des travaux du conseil de surveillance.",
     group: "conseil_surveillance",
   },
   {
-    fullName: "BESSAN Guy",
-    position: "Membre du conseil de surveillance",
-    bio: "Veille à la transparence et à la bonne gouvernance de l'ONG, sans intervenir dans sa gestion quotidienne.",
-    group: "conseil_surveillance",
-  },
-  {
     fullName: "HOUNDO Koffi Zacharie",
-    // Intitulé à confirmer par l'ONG (seule la mission a été transmise).
     position: "Information et porte-parole",
     bio: "Pilote la stratégie d'information de l'ONG, conçoit les contenus d'impact et incarne officiellement sa voix auprès des médias, des institutions et du public.",
     group: "conseil_communication",
-  },
-  {
-    fullName: "OLYMPIO Maxylle Emmanuella",
-    position: "Chargée des affaires féminines adjointe",
-    bio: "Assiste la chargée des affaires féminines dans ses actions et missions.",
-    group: "adjoints",
-  },
-  {
-    fullName: "SENOU Fréjus",
-    position: "Chargé des affaires juvéniles adjoint",
-    bio: "Assiste le chargé des affaires juvéniles dans ses actions et missions.",
-    group: "adjoints",
-  },
-  {
-    fullName: "WINIWANOU Beninda Silvana",
-    position: "Chargée des affaires culturelles adjointe",
-    bio: "Assiste la chargée des affaires culturelles dans ses actions et missions.",
-    group: "adjoints",
-  },
-  {
-    fullName: "QUENUM Eric Brunnel",
-    position: "Conseiller technique et stratégique",
-    bio: "Apporte à l'ONG un appui technique et stratégique.",
-    group: "conseillers",
   },
 ];
 
