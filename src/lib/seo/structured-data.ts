@@ -89,7 +89,8 @@ export function websiteJsonLd(): JsonLdObject {
     "@id": websiteId(),
     url: absoluteUrl("/"),
     name: ORG.name,
-    alternateName: ORG.fullName,
+    // « ONG INA-AFRICA » : le distingue de son homonyme ina-africa.com dans le nom de site affiché par Google.
+    alternateName: [`ONG ${ORG.name}`, ORG.fullName],
     inLanguage: "fr-FR",
     publisher: { "@id": organizationId() },
   };
@@ -176,4 +177,64 @@ export function articleJsonLd(
     wordCount: words > 0 ? words : null,
     isPartOf: { "@id": websiteId() },
   });
+}
+
+type OrgSettings = Parameters<typeof organizationJsonLd>[0];
+
+/** Page qui liste des contenus (domaines, projets), avec la liste quand elle est connue. */
+export function collectionPageJsonLd(input: { path: string; name: string; items?: { name: string; path: string }[] }): JsonLdObject {
+  const url = absoluteUrl(input.path);
+  return compact({
+    "@context": CONTEXT,
+    "@type": "CollectionPage",
+    "@id": `${url}#page`,
+    url,
+    name: input.name,
+    inLanguage: "fr-FR",
+    about: { "@id": organizationId() },
+    mainEntity: input.items?.length
+      ? {
+          "@type": "ItemList",
+          itemListElement: input.items.map((item, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: item.name,
+            url: absoluteUrl(item.path),
+          })),
+        }
+      : null,
+  });
+}
+
+/** Page de don (générale ou appel aux dons) : l'action « faire un don » vers l'ONG décrite à côté. */
+export function donatePageJsonLd(input: { path: string; name: string; description?: string | null }, settings: OrgSettings): JsonLdObject {
+  const url = absoluteUrl(input.path);
+  return {
+    "@context": CONTEXT,
+    "@graph": [
+      compact({
+        "@type": "WebPage",
+        "@id": `${url}#page`,
+        url,
+        name: input.name,
+        description: input.description ? metaDescription(input.description) : null,
+        inLanguage: "fr-FR",
+        about: { "@id": organizationId() },
+        potentialAction: { "@type": "DonateAction", name: input.name, target: url, recipient: { "@id": organizationId() } },
+      }),
+      organizationJsonLd(settings),
+    ],
+  };
+}
+
+/** Page de contact : l'ONG avec ses coordonnées réellement renseignées. */
+export function contactPageJsonLd(settings: OrgSettings): JsonLdObject {
+  const url = absoluteUrl("/contact");
+  return {
+    "@context": CONTEXT,
+    "@graph": [
+      { "@type": "ContactPage", "@id": `${url}#page`, url, inLanguage: "fr-FR", about: { "@id": organizationId() } },
+      organizationJsonLd(settings),
+    ],
+  };
 }

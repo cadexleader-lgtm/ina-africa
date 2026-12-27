@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { absoluteMediaUrl, pageMetadata, shareImage } from "@/lib/seo/metadata";
+import { absoluteMediaUrl, pageMetadata, seoTitle, shareImage } from "@/lib/seo/metadata";
 
 beforeEach(() => {
   vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://ina-africa.example");
@@ -12,7 +12,7 @@ describe("pageMetadata", () => {
   it("construit titre, description, adresse canonique absolue et Open Graph", () => {
     vi.stubEnv("SITE_INDEXABLE", "true");
     const metadata = pageMetadata({ title: "Actualités", description: "Les nouvelles de l'ONG.", path: "/actualites" });
-    expect(metadata.title).toBe("Actualités");
+    expect(metadata.title).toEqual({ absolute: "Actualités | ONG INA-AFRICA" });
     expect(metadata.description).toBe("Les nouvelles de l'ONG.");
     expect(metadata.alternates?.canonical).toBe("https://ina-africa.example/actualites");
     expect(metadata.robots).toEqual({ index: true, follow: true });
@@ -66,6 +66,21 @@ describe("pageMetadata", () => {
   it("aucune image de partage sans image réelle", () => {
     const metadata = pageMetadata({ title: "x", description: "y", path: "/", image: shareImage(null) });
     expect(metadata.openGraph?.images).toBeUndefined();
+  });
+});
+
+describe("seoTitle", () => {
+  it("ajoute « | ONG INA-AFRICA » quand le tout tient en 60 caractères", () => {
+    expect(seoTitle("Bénévolat et volontariat au Bénin")).toBe("Bénévolat et volontariat au Bénin | ONG INA-AFRICA");
+  });
+
+  it("garde le titre seul s'il est trop long pour le suffixe", () => {
+    const title = "Lutte contre le réchauffement climatique au Bénin";
+    expect(seoTitle(title)).toBe(title);
+  });
+
+  it("ne répète jamais INA-AFRICA", () => {
+    expect(seoTitle("Briser les préjugés contre les femmes | INA-AFRICA")).toBe("Briser les préjugés contre les femmes | INA-AFRICA");
   });
 });
 

@@ -11,9 +11,12 @@ import { OnlineDonation } from "@/components/donate/OnlineDonation";
 import { contactsFrom, PageIntro } from "@/components/forms/PageParts";
 import { RichText } from "@/components/site/RichText";
 import { ShareLinks } from "@/components/site/ShareLinks";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { DONATE_TEXT } from "@/content/fr/forms";
+import { donatePageJsonLd } from "@/lib/seo/structured-data";
 import { ORG } from "@/content/fr/site";
 import { mediaUrl } from "@/lib/media";
+import { seoTitle } from "@/lib/seo/metadata";
 import { absoluteUrl } from "@/lib/site-url";
 import { SLUG } from "@/lib/validation/forms";
 import { getCampaign, getCampaignProgress, listActiveCampaigns } from "@/server/data/campaigns";
@@ -55,7 +58,7 @@ export async function generateMetadata({ params }: PageProps<"/faire-un-don/[slu
     : undefined;
 
   return {
-    title,
+    title: { absolute: seoTitle(title) },
     description,
     alternates: { canonical: path },
     openGraph: {
@@ -86,6 +89,7 @@ export default async function CampaignPage({ params }: PageProps<"/faire-un-don/
 
   return (
     <>
+      <JsonLd data={donatePageJsonLd({ path: `/faire-un-don/${campaign.slug}`, name: campaign.title, description: campaign.summary }, settings)} />
       <PageIntro
         eyebrow={D.campaign.eyebrow}
         title={campaign.title}

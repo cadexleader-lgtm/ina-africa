@@ -9,7 +9,9 @@ import { FORM_IDS, FORM_KEYS } from "@/components/forms/ids";
 import { OrgContactCard } from "@/components/forms/OrgContactCard";
 import { AsideCard, contactsFrom, FormCard, PageIntro } from "@/components/forms/PageParts";
 import { ContactForm } from "@/components/forms/RequestForms";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { FORM_TEXT } from "@/content/fr/forms";
+import { contactPageJsonLd } from "@/lib/seo/structured-data";
 import { getPageContent } from "@/server/data/page-sections";
 import { CONTACT_PAGE } from "@/content/page-sections/dons";
 
@@ -34,6 +36,7 @@ export default async function ContactPage() {
 
   return (
     <>
+      <JsonLd data={contactPageJsonLd(settings)} />
       <PageIntro
         backdrop={backdrop}
         logoBackdrop eyebrow={C.eyebrow} title={C.title} intro={C.intro} breadcrumbs={[{ label: C.eyebrow }]} />

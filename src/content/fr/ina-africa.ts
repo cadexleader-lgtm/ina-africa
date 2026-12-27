@@ -215,6 +215,8 @@ export const AUDIENCES = [
 export type OfficialArea = {
   slug: string;
   title: string;
+  /** Titre pour Google (60 caractères au plus avec « | ONG INA-AFRICA ») : la recherche visée en tête. */
+  seoTitle: string;
   summary: string;
   /**
    * La problématique : reformulée à partir de l'historique, des statuts et
@@ -234,6 +236,7 @@ export const AREAS: OfficialArea[] = [
   // Textes rédigés à partir des documents de l'ONG : À FAIRE VALIDER par l'ONG.
   {
     slug: "formation",
+    seoTitle: "Formation des femmes et des jeunes au Bénin",
     title: "Formation",
     summary:
       "Des formations pratiques pour les femmes, les jeunes et les personnes en situation de handicap : métiers, entrepreneuriat, gestion et savoir-faire utiles au quotidien.",
@@ -256,6 +259,7 @@ export const AREAS: OfficialArea[] = [
   },
   {
     slug: "intermediation",
+    seoTitle: "Action d'intermédiation au Bénin",
     title: "Action d'intermédiation",
     summary:
       "INA-AFRICA fait le lien entre les communautés, les institutions et les partenaires pour faciliter l'accès aux services, aux opportunités et aux ressources.",
@@ -272,6 +276,7 @@ export const AREAS: OfficialArea[] = [
   },
   {
     slug: "autonomisation-economique-des-femmes",
+    seoTitle: "Autonomisation des femmes au Bénin",
     title: "Appui à l'autonomisation économique des femmes",
     summary:
       "Accompagner les femmes, les veuves et les filles-mères vers l'indépendance financière : activités génératrices de revenus, transformation de produits locaux, entrepreneuriat social.",
@@ -290,6 +295,7 @@ export const AREAS: OfficialArea[] = [
   },
   {
     slug: "insertion-socio-professionnelle",
+    seoTitle: "Emploi et insertion des jeunes au Bénin",
     title: "Apprentissage et insertion socio-professionnelle des femmes, des jeunes et des personnes en situation de handicap",
     summary:
       "Accompagner les femmes, les jeunes et les personnes en situation de handicap vers un métier, un emploi décent ou la création de leur propre activité.",
@@ -302,6 +308,7 @@ export const AREAS: OfficialArea[] = [
   },
   {
     slug: "lutte-contre-le-travail-des-enfants",
+    seoTitle: "Lutte contre le travail des enfants au Bénin",
     title: "Lutte contre le travail des enfants dans les mines et carrières, les BTP et les activités marchandes",
     summary:
       "Protéger les enfants contre le travail dans les mines et carrières, les BTP et les activités marchandes, et les accompagner vers l'école.",
@@ -314,6 +321,7 @@ export const AREAS: OfficialArea[] = [
   },
   {
     slug: "sauvegarde-de-l-environnement",
+    seoTitle: "Sauvegarde de l'environnement au Bénin",
     title: "Sauvegarde de l'environnement",
     summary: "Sensibiliser et agir avec les communautés pour protéger l'environnement et préserver les ressources naturelles.",
     problem:
@@ -329,6 +337,7 @@ export const AREAS: OfficialArea[] = [
   },
   {
     slug: "lutte-contre-le-rechauffement-climatique",
+    seoTitle: "Lutte contre le réchauffement climatique au Bénin",
     title: "Lutte contre le réchauffement climatique",
     summary: "Mobiliser les communautés face au réchauffement climatique par la sensibilisation et des pratiques plus durables.",
     problem:
@@ -342,6 +351,7 @@ export const AREAS: OfficialArea[] = [
   // (art. 10) et des actions de l'ONG : À FAIRE VALIDER par l'ONG.
   {
     slug: "sante",
+    seoTitle: "Promotion de la santé au Bénin",
     title: "Promotion de la santé et accès à l'information sanitaire pour le bien-être des populations",
     summary: "Promotion de la santé et sensibilisation des populations, en contribution aux Objectifs de développement durable (ODD).",
     problem:
@@ -628,8 +638,8 @@ export const CONTACTS = {
   phone: "+229 01 94 34 04 55",
   /** Format international sans espace (lien wa.me). */
   whatsapp: "+2290194340455",
-  /** Siège (transmis le 07/11/2026). */
-  address: "Agla Petit-Château\nCotonou, Bénin",
+  /** Siège : Agla kanglouè, Cotonou (confirmé le 27/12/2026), comme sur la fiche Google de l'ONG. */
+  address: "Agla kanglouè\nCotonou, Bénin",
   social: {
     facebook: "https://www.facebook.com/ong.ina.africa.2025",
     tiktok: "https://www.tiktok.com/@ina_africa",

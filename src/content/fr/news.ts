@@ -14,7 +14,7 @@ export function quote(text: string): string {
 
 export const NEWS_T = {
   list: {
-    metaTitle: "Actualités",
+    metaTitle: "Actualités et actions au Bénin",
     metaDescription:
       "Les actualités de INA-AFRICA (Initiative pour un Nouvel Avenir en Afrique), ONG béninoise : nouvelles de l'association, de ses actions et de ses projets.",
     label: "Actualités",

@@ -16,7 +16,9 @@ import { getPageContent } from "@/server/data/page-sections";
 import { PageHeader } from "@/components/pages/PageHeader";
 import { excerpt } from "@/components/pages/page-helpers";
 import { AREAS } from "@/content/fr/ina-africa";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { PAGES } from "@/content/fr/pages";
+import { collectionPageJsonLd } from "@/lib/seo/structured-data";
 import { cn } from "@/lib/cn";
 import { ORG } from "@/content/fr/site";
 import { listActionAreas } from "@/server/data/site";
@@ -44,6 +46,13 @@ export default async function AreasPage() {
 
   return (
     <>
+      <JsonLd
+        data={collectionPageJsonLd({
+          path: "/domaines",
+          name: T.metaTitle,
+          items: areas.map((area) => ({ name: area.title, path: `/domaines/${area.slug}` })),
+        })}
+      />
       <PageHeader
         backdrop={header.image("image") ?? undefined}
         id="domaines-titre"

@@ -67,8 +67,9 @@ export const FORM_TEXT = {
   },
 
   contact: {
-    metaTitle: "Contact",
-    metaDescription: "Écrire à l'ONG INA-AFRICA : une question, une proposition, une demande d'information.",
+    metaTitle: "Nous contacter à Cotonou, Bénin",
+    metaDescription:
+      "Contacter l'ONG INA-AFRICA à Cotonou (Bénin) : une question, une proposition, une demande d'information, par formulaire, e-mail, téléphone ou WhatsApp.",
     eyebrow: "Contact",
     title: "Écrivez-nous",
     intro: "Une question, une idée, une demande d'information ? Remplissez ce formulaire, il sera lu par l'équipe de INA-AFRICA.",
@@ -83,7 +84,7 @@ export const FORM_TEXT = {
   },
 
   join: {
-    metaTitle: "Nous rejoindre",
+    metaTitle: "Bénévole, membre ou partenaire au Bénin",
     metaDescription:
       "Devenir bénévole, membre ou partenaire de l'ONG INA-AFRICA : choisissez votre façon de vous engager.",
     eyebrow: "Nous rejoindre",
@@ -122,8 +123,9 @@ export const FORM_TEXT = {
   },
 
   volunteer: {
-    metaTitle: "Devenir bénévole",
-    metaDescription: "Proposer votre aide comme bénévole à l'ONG INA-AFRICA.",
+    metaTitle: "Bénévolat et volontariat au Bénin",
+    metaDescription:
+      "Devenir bénévole au Bénin avec l'ONG INA-AFRICA : donnez de votre temps et partagez vos compétences auprès des femmes, des jeunes et des enfants vulnérables.",
     title: "Devenir bénévole",
     intro: "Vous souhaitez donner de votre temps et partager vos compétences aux côtés de INA-AFRICA ? Présentez-vous en quelques lignes.",
     formTitle: "Votre candidature de bénévole",
@@ -136,8 +138,9 @@ export const FORM_TEXT = {
   },
 
   member: {
-    metaTitle: "Devenir membre",
-    metaDescription: "Demander à devenir membre de l'ONG INA-AFRICA.",
+    metaTitle: "Devenir membre d'une association au Bénin",
+    metaDescription:
+      "Devenir membre de l'ONG INA-AFRICA au Bénin : prenez part à la vie de l'ONG et à ses actions pour les femmes, les jeunes et les enfants vulnérables.",
     title: "Devenir membre",
     intro:
       "Rejoignez INA-AFRICA en tant que membre et prenez part à la vie de l'ONG et à ses initiatives en faveur des femmes, des jeunes, des enfants vulnérables et des personnes en situation de handicap.",
@@ -148,8 +151,9 @@ export const FORM_TEXT = {
   },
 
   partner: {
-    metaTitle: "Devenir partenaire",
-    metaDescription: "Proposer un partenariat ou un sponsoring à l'ONG INA-AFRICA.",
+    metaTitle: "Partenariat et sponsoring au Bénin",
+    metaDescription:
+      "Entreprise, institution, association ou fondation : proposez un partenariat ou un sponsoring à l'ONG INA-AFRICA pour ses actions au Bénin.",
     title: "Devenir partenaire",
     intro: "Entreprise, institution, association ou fondation : proposez un partenariat ou un sponsoring au service des actions de INA-AFRICA.",
     formTitle: "Votre proposition",
@@ -219,7 +223,7 @@ export const FORM_TEXT = {
 } as const;
 
 export const DONATE_TEXT = {
-  metaTitle: "Faire un don à une ONG au Bénin",
+  metaTitle: "Faire un don au Bénin, à Cotonou",
   metaDescription:
     "Soutenez l'ONG INA-AFRICA au Bénin par Mobile Money (MTN, Moov), dès 100 FCFA : kits scolaires, femmes, filles mères et enfants vulnérables.",
   eyebrow: "Faire un don",
@@ -394,7 +398,7 @@ export const DONATE_TEXT = {
 
   /** Page « Nos besoins » : les appels aux dons actifs, présentés comme des besoins. */
   needs: {
-    metaTitle: "Nos besoins : aider les enfants et les femmes au Bénin",
+    metaTitle: "Aider les enfants et les femmes au Bénin",
     metaDescription:
       "Les besoins actuels de l'ONG INA-AFRICA au Bénin : chaque carte indique l'objectif à atteindre. Choisissez une cause et faites un don.",
     eyebrow: "Nos besoins",
