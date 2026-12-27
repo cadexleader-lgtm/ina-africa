@@ -36,7 +36,7 @@ export const PAGES = {
   },
 
   about: {
-    metaTitle: "Qui sommes-nous ? Histoire, équipe et missions de l'ONG",
+    metaTitle: "Qui sommes-nous ? ONG béninoise depuis 2017",
     metaDescription: "Présentation de l'ONG INA-AFRICA (Initiative pour un Nouvel Avenir en Afrique) : historique, vision, missions, objectifs et approche d'intervention.",
     label: "À propos",
     title: "Qui sommes-nous ?",
@@ -103,7 +103,7 @@ export const PAGES = {
   },
 
   projects: {
-    metaTitle: "Nos projets et actions au Bénin",
+    metaTitle: "Projets et actions humanitaires au Bénin",
     metaDescription:
       "Kits scolaires, kits vestimentaires, Journée de la femme, sensibilisation à la santé : les projets et actions de l'ONG INA-AFRICA au Bénin, classés par domaine.",
     label: "Nos projets",
@@ -151,8 +151,9 @@ export const PAGES = {
   },
 
   gallery: {
-    metaTitle: "Galerie",
-    metaDescription: "Photos et vidéos publiées par l'ONG INA-AFRICA.",
+    metaTitle: "Photos des actions humanitaires au Bénin",
+    metaDescription:
+      "Photos et vidéos des actions de l'ONG INA-AFRICA au Bénin : kits scolaires, kits vestimentaires, Journée de la femme, lancement des activités.",
     label: "Galerie",
     title: "Galerie photos et vidéos",
     intro: "Les photos et vidéos publiées par INA-AFRICA.",

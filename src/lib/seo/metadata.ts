@@ -21,8 +21,25 @@ import type { ImageRef } from "@/lib/types/content";
 
 export type ShareImage = { url: string; alt: string };
 
+/** Google coupe les titres au-delà d'environ 60 caractères. */
+const TITLE_MAX = 60;
+/** « ONG » distingue l'association de son homonyme ina-africa.com (cabinet de conseil). */
+export const TITLE_SUFFIX = ` | ONG ${ORG.name}`;
+
+/**
+ * Titre complet d'une page : « <titre> | ONG INA-AFRICA » s'il tient en 60
+ * caractères, sinon le titre seul (la recherche visée reste en tête). Un titre
+ * qui nomme déjà INA-AFRICA est gardé tel quel (pas de « | INA-AFRICA | INA-AFRICA »).
+ */
+export function seoTitle(title: string): string {
+  const clean = title.trim();
+  if (clean.includes(ORG.name)) return clean;
+  const full = `${clean}${TITLE_SUFFIX}`;
+  return full.length <= TITLE_MAX ? full : clean;
+}
+
 export type PageMetadataInput = {
-  /** Titre de la page ; le gabarit du layout ajoute « — INA-AFRICA ». */
+  /** Titre de la page ; seoTitle() ajoute « | ONG INA-AFRICA » quand il tient en 60 caractères. */
   title: string;
   /** Titre complet utilisé tel quel (sans gabarit), ex. l'accueil. */
   absoluteTitle?: boolean;
@@ -69,7 +86,7 @@ export function pageMetadata(input: PageMetadataInput): Metadata {
   };
 
   return {
-    title: input.absoluteTitle ? { absolute: input.title } : input.title,
+    title: { absolute: input.absoluteTitle ? input.title : seoTitle(input.title) },
     description,
     alternates: { canonical: url },
     robots: pageRobots({ noindex: input.noindex }),

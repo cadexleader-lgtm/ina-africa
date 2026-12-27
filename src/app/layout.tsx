@@ -4,6 +4,7 @@ import { Inter, Manrope } from "next/font/google";
 import { DevPreviewBanner } from "@/components/site/DevPreviewBanner";
 import { ORG } from "@/content/fr/site";
 import { pageRobots } from "@/lib/seo/indexing";
+import { TITLE_SUFFIX } from "@/lib/seo/metadata";
 
 import "@/styles/globals.css";
 
@@ -25,7 +26,8 @@ export const metadata: Metadata = {
   metadataBase: siteUrl(),
   title: {
     default: `${ORG.name} : ${ORG.fullName}`,
-    template: `%s | ${ORG.name}`,
+    // Pages au titre simple ; les titres dynamiques passent par seoTitle() (60 caractères au plus).
+    template: `%s${TITLE_SUFFIX}`,
   },
   description: `Site de l'ONG ${ORG.name} (${ORG.fullName}), au Bénin.`,
   applicationName: ORG.name,

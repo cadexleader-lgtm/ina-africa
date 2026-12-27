@@ -12,7 +12,9 @@ import { OnlineDonation } from "@/components/donate/OnlineDonation";
 import { formatAchievementDate } from "@/components/site/AchievementCard";
 import { SloganBanner } from "@/components/site/SloganBanner";
 import { AsideCard, contactsFrom, PageIntro } from "@/components/forms/PageParts";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { DONATE_TEXT } from "@/content/fr/forms";
+import { donatePageJsonLd } from "@/lib/seo/structured-data";
 import { getPageContent } from "@/server/data/page-sections";
 import { DONATE_PAGE } from "@/content/page-sections/dons";
 
@@ -65,6 +67,7 @@ export default async function DonatePage() {
 
   return (
     <>
+      <JsonLd data={donatePageJsonLd({ path: "/faire-un-don", name: DT.metaTitle, description: DT.metaDescription }, settings)} />
       <SloganBanner
         id="slogan-don"
         headingAs="p"

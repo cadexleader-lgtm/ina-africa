@@ -2,7 +2,16 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { JsonLd } from "@/components/seo/JsonLd";
-import { aboutJsonLd, articleJsonLd, breadcrumbJsonLd, homeJsonLd, organizationJsonLd } from "@/lib/seo/structured-data";
+import {
+  aboutJsonLd,
+  articleJsonLd,
+  breadcrumbJsonLd,
+  collectionPageJsonLd,
+  contactPageJsonLd,
+  donatePageJsonLd,
+  homeJsonLd,
+  organizationJsonLd,
+} from "@/lib/seo/structured-data";
 import type { Article } from "@/lib/types/content";
 
 beforeEach(() => {
@@ -124,5 +133,40 @@ describe("breadcrumbJsonLd", () => {
         { "@type": "ListItem", position: 2, name: "Actualités", item: "https://ina-africa.example/actualites" },
       ],
     });
+  });
+});
+
+describe("pages de collection, de don et de contact", () => {
+  it("liste les domaines avec des adresses absolues, et rien quand la liste est vide", () => {
+    const data = collectionPageJsonLd({ path: "/domaines", name: "Domaines", items: [{ name: "Formation", path: "/domaines/formation" }] });
+    expect(data).toMatchObject({
+      "@type": "CollectionPage",
+      url: "https://ina-africa.example/domaines",
+      mainEntity: { itemListElement: [{ position: 1, name: "Formation", url: "https://ina-africa.example/domaines/formation" }] },
+    });
+    expect(collectionPageJsonLd({ path: "/projets", name: "Projets" })).not.toHaveProperty("mainEntity");
+  });
+
+  it("page de don : action de don vers l'ONG, décrite à côté", () => {
+    const data = donatePageJsonLd({ path: "/faire-un-don/appel", name: "Un appel", description: null }, EMPTY);
+    const [page, org] = data["@graph"] as Record<string, unknown>[];
+    expect(page).toMatchObject({
+      "@type": "WebPage",
+      potentialAction: {
+        "@type": "DonateAction",
+        target: "https://ina-africa.example/faire-un-don/appel",
+        recipient: { "@id": "https://ina-africa.example/#organisation" },
+      },
+    });
+    expect(page).not.toHaveProperty("description");
+    expect(org["@type"]).toBe("NGO");
+  });
+
+  it("page de contact : l'ONG avec ses seules coordonnées renseignées", () => {
+    const data = contactPageJsonLd({ ...EMPTY, contactEmail: "contact@exemple.org" });
+    const [page, org] = data["@graph"] as Record<string, unknown>[];
+    expect(page["@type"]).toBe("ContactPage");
+    expect(org).toMatchObject({ email: "contact@exemple.org" });
+    expect(org).not.toHaveProperty("telephone");
   });
 });

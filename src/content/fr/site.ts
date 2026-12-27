@@ -147,9 +147,10 @@ export const T = {
     },
   },
   home: {
-    metaTitle: "INA-AFRICA : ONG au Bénin pour les femmes, les jeunes et les enfants",
+    // Titre complet (pas de gabarit) : vise « aide humanitaire bénin », « ong au bénin ».
+    metaTitle: "ONG d'aide humanitaire au Bénin | INA-AFRICA",
     metaDescription:
-      "INA-AFRICA (Initiative pour un Nouvel Avenir en Afrique), ONG béninoise basée à Cotonou : éducation, santé, autonomisation des femmes, enfants vulnérables. Faites un don ou rejoignez-nous.",
+      "INA-AFRICA, ONG humanitaire béninoise basée à Cotonou : éducation, santé, autonomisation des femmes, enfants vulnérables. Faites un don ou rejoignez-nous.",
     hero: {
       primary: "Découvrir notre organisation",
       secondary: "Rejoindre INA-AFRICA",

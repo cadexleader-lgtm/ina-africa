@@ -12,7 +12,9 @@ import { HOME_PAGE } from "@/content/page-sections/accueil";
 import { PROJECTS_PAGE } from "@/content/page-sections/projets";
 import { PageHeader } from "@/components/pages/PageHeader";
 import { ProjectResults } from "@/components/pages/projects/ProjectResults";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { PAGES } from "@/content/fr/pages";
+import { collectionPageJsonLd } from "@/lib/seo/structured-data";
 import { ORG } from "@/content/fr/site";
 import { listActionAreas } from "@/server/data/site";
 
@@ -54,6 +56,7 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/projets
   const pillars = content.section("piliers");
   return (
     <>
+      <JsonLd data={collectionPageJsonLd({ path: "/projets", name: T.metaTitle })} />
       <PageHeader
         backdrop={header.image("image") ?? undefined}
         id="projets-titre"

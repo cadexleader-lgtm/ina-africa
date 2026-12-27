@@ -20,6 +20,7 @@ import { ACHIEVEMENTS, AREAS } from "@/content/fr/ina-africa";
 import { PAGES } from "@/content/fr/pages";
 import { ORG } from "@/content/fr/site";
 import { mediaUrl } from "@/lib/media";
+import { seoTitle } from "@/lib/seo/metadata";
 import { listProjectsByArea } from "@/server/data/projects";
 import { getActionArea, listActionAreas } from "@/server/data/site";
 
@@ -52,8 +53,9 @@ export async function generateMetadata({ params }: PageProps<"/domaines/[slug]">
   if (!area) return {};
   const description = excerpt(area.summary) ?? excerpt(paragraphs(area.description)[0]) ?? T.metaDescription(area.title);
   const url = `/domaines/${area.slug}`;
+  const official = AREAS.find((item) => item.slug === area.slug);
   return {
-    title: area.title,
+    title: { absolute: seoTitle(official?.seoTitle ?? area.title) },
     description,
     alternates: { canonical: url },
     openGraph: {
